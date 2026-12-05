@@ -25,7 +25,30 @@ data extraction**:
 The evaluation has two parts: an automatic one, with RAGAS over 41 questions with reference answers,
 and a human one, a blind pairwise comparison by students in the **Repo Insight** web tool (`app/`).
 
-> Citation: \[thesis reference and Zenodo DOI — fill in after publication\]
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24853493.svg)](https://doi.org/10.5281/zenodo.24853493)
+
+## How to cite
+
+If you use this code or data, please cite the thesis and this replication package:
+
+> Carvalho, F. H. A.; Avelino, G. A. *Comparative Evaluation of RAG Pipelines over GitHub
+> Repositories: Automatic Metrics and a User Study* (in Portuguese: *Avaliação Comparativa de
+> Pipelines RAG sobre Repositórios do GitHub: Métricas Automáticas e Estudo com Usuários*).
+> Undergraduate thesis, Department of Computing, Federal University of Piauí, Teresina, Brazil, 2026.
+
+> Carvalho, F. H. A.; Avelino, G. A. *Repo Insight — replication package*. Zenodo, 2026.
+> https://doi.org/10.5281/zenodo.24853493
+
+```bibtex
+@misc{carvalho2026repoinsight,
+  author    = {Carvalho, Felipe Holanda Aguiar de and Avelino, Guilherme Amaral},
+  title     = {Repo Insight -- replication package},
+  year      = {2026},
+  publisher = {Zenodo},
+  doi       = {10.5281/zenodo.24853493},
+  url       = {https://doi.org/10.5281/zenodo.24853493}
+}
+```
 
 ## Contents
 
