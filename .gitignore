@@ -1,0 +1,27 @@
+# venv
+.venv/
+venv/
+
+# secrets
+.env
+
+# python
+__pycache__/
+*.pyc
+
+# generated data (regenerate via `python src/repo_insight/ingest.py`) —
+# also covers data/sessions/, the per-user session stores the web app creates
+data/
+
+# OS
+.DS_Store
+
+# participant data (names, matrículas, e-mails) and generated credentials — never commit
+alunos_sigaa.csv
+credenciais*.csv
+
+# votes written by a running web app contain the questions and answers in full
+# (participants' text) — never commit; publish only the text-free table in human_data/
+results/votes.jsonl
+results/votes_debug.jsonl
+votos.csv

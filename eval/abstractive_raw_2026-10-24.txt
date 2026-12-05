@@ -1,0 +1,1324 @@
+Raw rows behind each abstractive reference (output of its reference_sql), frozen corpus 2026-10-24.
+
+===== q32: What kinds of problems do users report most often in this repository's issues?
+-- draft reference: Most issues are bug reports about routing internals (APIRouter route caching, include_router/prefix handling, websocket route enumeration, endpoint context cache) and about request validation and serialization (e.g. NaN causing a 500 instead of 422, jsonable_encoder, form models, Annotated/ForwardRef and type aliases in OpenAPI), including regressions in recent releases such as 0.137.0 and 0.142.0. There are also security reports (debug-mode information leaks, unescaped values in the Swagger UI/ReDoc HTML), long-standing feature requests (QUERY/HEAD/OPTIONS methods, startup/shutdown events, offline Swagger), and a noticeable amount of spam, off-topic and AI-generated issues.
+-- rows:
+16601 | 500 Internal Server Error instead of 422 when a JSON body has NaN and a float field fails validation
+16451 | Docs: note that native OpenTelemetry works on AWS Lambda (Mangum)
+16417 | 0.142.0: app fails to start when OTEL_EXPORTER_OTLP_ENDPOINT is set but the opentelemetry extra isn't installed
+16390 | _endpoint_context_cache keyed by id(func) can return stale context after GC
+16356 | CSOAI — FastAPI AI governance framework
+16345 | Opened in error — please disregard
+16338 | FastAPI silently ignores Starlette's new max_body_size option
+16334 | Annotated[AsyncIterator[T], ...] return annotations fail route registration
+16301 | Direct mutation of APIRouter.routes bypasses the routes-version cache, causing stale/ghost routes
+16254 | [security] Debug mode (debug=True) leaks internal file paths, line numbers, and function names via ResponseValidationErr
+16253 | [security] Unescaped interpolation of untrusted values (root_path, title, asset URLs) into Swagger UI / ReDoc HTML enabl
+16244 | iter_route_contexts() yields an empty path for APIWebSocketRoute, so prefixed websocket routes cannot be enumerated
+16240 | Fix missing return type hint in utils.py
+16160 | Add WebSocket authentication middleware example with dependencies
+16138 | bug: jsonable_encoder does not propagate include/exclude to Pydantic models nested in dict values
+16037 | Type annotation mismatch in sub-dependencies example (query_extractor may return None)
+16010 | app.frontend() with fallback="index.html" returns 404 for client side routes that have a dot in the last path segment (like /users/john.doe or /v/1.2.3)
+15974 | Race condition in _IncludedRouter cache rebuild can 404 valid routes and permanently corrupt the candidate cache
+15969 | Tracking: Current open issues (links to Roadmap)
+15868 | SuperCompress: Free open-source LLM prompt compression - cut token costs ~65%
+15855 | Named type alias body loses OpenAPI ref
+15845 | Hyhdbdhuxjd s
+15844 | Barbora Maťaková
+15764 | 0.137.0: `APIRoute.tags` invisible to type checkers in generate_unique_id_function (regression from #15745)
+15762 | 0.137.0: empty-path route nested under prefix-less outer include raises 'Prefix and path cannot be both empty'
+15738 | Aether Bridge API - Autonomous Agent Team Management for FastAPI Apps
+15716 | Implement advanced input validation with custom rule engine and cross-field validation support
+15715 | Add built-in job queue and background task management with monitoring dashboard
+15714 | Implement automatic API documentation generation with interactive examples and SDK generation
+15713 | Add automatic request/response caching with smart cache invalidation strategies
+15712 | Implement GraphQL integration with automatic schema generation from Pydantic models
+15680 | AI安全审计报告：FastAPI代码质量评估
+15612 | OSV advisory MAL-2026-4750 appears to be a false positive for fastapi/fastapi
+15578 | fastapi[standard]>=0.112.0,<0.113.0
+15538 | Ensure pydantic_extra_types Color encoder path is covered in tests
+15535 | Broken optional orjson/ujson install can break importing fastapi.responses
+15503 | Custom APIRoute classes with explicit constructors fail after strict_content_type was added
+15466 | [Code Review] Recent dependency updates — pydantic 2.13, pydantic-ai 1.83 (Apr 2026)
+15448 | Malformed Links in Documentation Home
+15401 | SSE `stream_item_type` not propagated through `APIRouter` + `include_router`
+13399 | Dependency Models created from Form input data are loosing metadata(field set) and are enforcing validation on default values.
+13175 | Duplicated OperationID when adding route with multiple methods
+13056 | Can't use `Annotated` with `ForwardRef`
+12965 | Will FastAPI support QUERY http method? "app.query"
+12419 | Question about "Required, can be None" parameter
+11215 | Potential footgun when using custom `Response(background=<Task()>)` in conjunction with injected `BackgroundTasks` - the custom response overwrites the tasks
+10370 | 🚀 Roadmap
+10180 | Mounting sub-applications under `APIRouter`
+3317 | Add support to lazy initialize `OAuth2` classes
+2008 | Automatic OPTIONS request with route schema
+1773 | Automatically support HEAD method for all GET routes, as Starlette does
+617 | Further develop startup and shutdown events
+608 | Swagger Offline Support
+542 | Do not log warning if email-validator not installed
+
+===== q33: Summarize the main areas of development activity in the recent commits.
+-- draft reference: Most commits are release automation: about 220 'Update release notes' commits and 61 version releases (0.139.0 to 0.162.0). The rest are documentation translations (about 54, across many languages such as Hindi, Korean, Chinese, Ukrainian, Turkish, Russian, Portuguese, Japanese and French), bug fixes (about 42, mainly request parameter and form handling, SSE/streaming and app.frontend()), dependency bumps, CI/infrastructure work, performance work on dependency resolution and memory usage, and around 11 new features such as parameter/form model combinations and native OpenTelemetry support.
+-- rows:
+7a0a3f0b | 🔖 Release version 0.162.0 (#16606)  Co-authored-by: pr-submit[bot] <pr-submit[bot]@users.noreply.github.com>
+f02ef490 | 🐛 Restore default handling for omitted boolean form fields (#16605)
+b56f7c6b | 📝 Update release notes  [skip ci]
+69ddc2ba | 🔖 Release version 0.161.1 (#16599)  Co-authored-by: pr-submit[bot] <pr-submit[bot]@users.noreply.github.com>
+f90d0369 | 🐛 Fix OpenAPI schemas for standalone nullable form unions (#16598)
+80c8742d | 🔖 Release version 0.161.0 (#16597)  Co-authored-by: pr-submit[bot] <pr-submit[bot]@users.noreply.github.com>
+e42ac0a1 | ✨ Add support for combining unions of form models (#16596)
+0cafa07b | 📝 Update release notes  [skip ci]
+addd0778 | 🔖 Release version 0.160.0 (#16595)  Co-authored-by: pr-submit[bot] <pr-submit[bot]@users.noreply.github.com>
+91a335ce | 🐛 Apply each parameter model's `extra` configuration to sibling fields (#16594)
+b105209d | 📝 Update release notes  [skip ci]
+352a4edf | 📝 Update release notes  [skip ci]
+97858ed7 | ⬆ Bump certifi from 2026.1.4 to 2026.10.19 (#16571)  Signed-off-by: dependabot[bot] <support@github.com> Co-authored-by:
+ce6ee83e | 📝 Update release notes  [skip ci]
+4bdfbe45 | 🔖 Release version 0.159.1 (#16588)  Co-authored-by: pr-submit[bot] <pr-submit[bot]@users.noreply.github.com>
+86274cc0 | ✨ Add support for optional unions of form models (#16586)
+68cc4cbb | 🔖 Release version 0.159.0 (#16585)  Co-authored-by: pr-submit[bot] <pr-submit[bot]@users.noreply.github.com>
+2f6d43c6 | ✨ Add support for optional query, header, and cookie parameter models (#16584)
+e4c5d029 | 🔖 Release version 0.158.2 (#16583)  Co-authored-by: pr-submit[bot] <pr-submit[bot]@users.noreply.github.com>
+410270fa | ✨ Add support for optional form models (#16582)
+b169d23e | 📝 Update release notes  [skip ci]
+fea4dedf | 📝 Update release notes  [skip ci]
+ed39e8b1 | 🔖 Release version 0.158.1 (#16580)  Co-authored-by: pr-submit[bot] <pr-submit[bot]@users.noreply.github.com>
+c059fbf0 | 🐛 Preserve form media types in OpenAPI (#16579)
+7507c64b | 📝 Update release notes  [skip ci]
+3c0103a8 | 🔖 Release version 0.158.0 (#16578)  Co-authored-by: pr-submit[bot] <pr-submit[bot]@users.noreply.github.com>
+48e43e5c | ✨ Add support for combining form models (#16577)
+5bccbc22 | 📝 Update release notes  [skip ci]
+068b62a2 | 📝 Update release notes  [skip ci]
+386a28af | 🔖 Release version 0.157.0 (#16574)  Co-authored-by: pr-submit[bot] <pr-submit[bot]@users.noreply.github.com>
+578af61e | ✨ Add support for combining query, header, and cookie parameter models (#16573)
+d6ccf110 | 📝 Update release notes  [skip ci]
+8972a2d1 | 👷 Remove translation notifications and approval labeling (#16570)
+f75181e4 | 📝 Clarify nullable query parameters and path parameter defaults (#16568)
+e865cc74 | 📝 Update release notes  [skip ci]
+de3e9af1 | 🔖 Release version 0.156.8 (#16567)  Co-authored-by: pr-submit[bot] <pr-submit[bot]@users.noreply.github.com>
+b47e166d | 🐛 Preserve uploaded file positions when converting to `bytes` (#16566)
+7417100c | 🔖 Release version 0.156.7 (#16565)  Co-authored-by: pr-submit[bot] <pr-submit[bot]@users.noreply.github.com>
+1282e9a9 | 🐛 Fix validation error locations for form and file `AliasChoices` (#16564)
+3b39c91c | 🔖 Release version 0.156.6 (#16563)  Co-authored-by: pr-submit[bot] <pr-submit[bot]@users.noreply.github.com>
+bd4d5705 | 🐛 Respect model alias settings for query, header, and cookie parameters (#16562)
+624ec316 | 📝 Update release notes  [skip ci]
+f23cd4f0 | 📝 Clarify boolean query parameter parsing (#16569)
+43f46fb1 | 🔖 Release version 0.156.5 (#16561)  Co-authored-by: pr-submit[bot] <pr-submit[bot]@users.noreply.github.com>
+89317c70 | 🐛 Fix `AliasChoices` for path parameters (#16560)
+5c3e3d47 | 📝 Update release notes  [skip ci]
+2ddeff96 | 📝 Update release notes  [skip ci]
+5ef4bf6e | 📝 Update release notes  [skip ci]
+0aa92bf2 | 📝 Update release notes  [skip ci]
+d90f1bb8 | 📝 Update release notes  [skip ci]
+b2ce629a | 🔖 Release version 0.156.4 (#16558)  Co-authored-by: pr-submit[bot] <pr-submit[bot]@users.noreply.github.com> Co-authored
+2d1851f3 | 🐛 Fix `AliasChoices` for named JSON body parameters (#16559)
+e08d28df | 🔖 Release version 0.156.3 (#16556)  Co-authored-by: pr-submit[bot] <pr-submit[bot]@users.noreply.github.com>
+dfb3b91b | 🐛 Fix `AliasChoices` for query parameters, headers, and cookies (#16555)
+6cf49b30 | 📝 Update release notes  [skip ci]
+37f91610 | 📝 Update release notes  [skip ci]
+75f3a149 | 🐛 Fix `AliasChoices` extraction for form models (#16557)
+44cc7420 | 🔖 Release version 0.156.2 (#16554)  Co-authored-by: pr-submit[bot] <pr-submit[bot]@users.noreply.github.com>
+f5a439d5 | 🐛 Preserve Pydantic field metadata in inferred request parameters (#16553)
+628d3cbc | 📝 Update release notes  [skip ci]
+f6ce798f | 🔖 Release version 0.156.1 (#16550)  Co-authored-by: pr-submit[bot] <pr-submit[bot]@users.noreply.github.com>
+0a8c3fae | 🐛 Preserve Pydantic field metadata when request options are omitted (#16549)
+952db907 | 📝 Update release notes  [skip ci]
+51f1a6c1 | 🔖 Release version 0.156.0 (#16548)  Co-authored-by: pr-submit[bot] <pr-submit[bot]@users.noreply.github.com>
+f8cba103 | 🐛 Preserve Pydantic `Field()` attributes in request parameters (#16547)
+d76f69b2 | 🔖 Release version 0.155.0 (#16546)  Co-authored-by: pr-submit[bot] <pr-submit[bot]@users.noreply.github.com>
+34b1783f | 🔥 Remove deprecated `**extra` from request parameters (#16545)
+2d144cbe | 📝 Update release notes  [skip ci]
+6f288521 | 🔖 Release version 0.154.0 (#16544)  Co-authored-by: pr-submit[bot] <pr-submit[bot]@users.noreply.github.com>
+597b5a7c | ✨ Add Pydantic validation options to request parameters (#16542)
+6f054b45 | 📝 Update release notes  [skip ci]
+89e5e236 | 📝 Update release notes  [skip ci]
+8ee0e7e9 | 🔖 Release version 0.153.0 (#16541)  Co-authored-by: pr-submit[bot] <pr-submit[bot]@users.noreply.github.com>
+fef92573 | 🐛 Apply browser form handling to unions of Pydantic models (#16540)
+14630ed1 | 📝 Update release notes  [skip ci]
+993899cc | 🔖 Release version 0.152.0 (#16539)  Co-authored-by: pr-submit[bot] <pr-submit[bot]@users.noreply.github.com>
+5ef18bfe | 🐛 Fix header model validation errors to report HTTP header names (#16538)
+e985e93c | 📝 Update release notes  [skip ci]
+b0cec3b3 | 📝 Update release notes  [skip ci]
+051bdfe2 | 🔖 Release version 0.151.0 (#16537)  Co-authored-by: pr-submit[bot] <pr-submit[bot]@users.noreply.github.com>
+b3e04195 | 🐛 Distinguish JSON null from omitted body values (#16536)
+31db6d3b | 📝 Update release notes  [skip ci]
+03002a00 | 🔖 Release version 0.150.0 (#16535)  Co-authored-by: pr-submit[bot] <pr-submit[bot]@users.noreply.github.com>
+0890e2a3 | 🐛 Treat unselected browser file inputs as missing (#16534)
+2e13450e | 📝 Update release notes  [skip ci]
+4001c90d | 🔖 Release version 0.149.0 (#16531)  Co-authored-by: pr-submit[bot] <pr-submit[bot]@users.noreply.github.com>
+f214cd34 | 🐛 Treat empty scalar values as missing in form models (#16529)
+47fee72b | 📝 Update release notes  [skip ci]
+e5fc7ef5 | 🔖 Release version 0.148.0 (#16528)  Co-authored-by: pr-submit[bot] <pr-submit[bot]@users.noreply.github.com>
+32240026 | 🐛 Fix default handling for request parameters and models (#16527)
+6f88a477 | 📝 Update release notes  [skip ci]
+f6326584 | 🔖 Release version 0.147.0 (#16524)  Co-authored-by: pr-submit[bot] <pr-submit[bot]@users.noreply.github.com>
+19c0b7a5 | 🐛 Treat omitted boolean form fields as False (#16523)
+6a506999 | ✅ Add tests for parameter defaults, nullability, and browser form behavior (#14829)  Co-authored-by: github-actions[bot]
+1875e964 | 📝 Update release notes  [skip ci]
+e5c786d7 | 📝 Update release notes  [skip ci]
+3070b510 | 🔖 Release version 0.146.0 (#16521)  Co-authored-by: pr-submit[bot] <pr-submit[bot]@users.noreply.github.com>
+45c41993 | 🗑️ Deprecate the `root_path` parameter in `FastAPI` (#16520)
+129c9cfc | 🔖 Release version 0.145.0 (#16519)  Co-authored-by: pr-submit[bot] <pr-submit[bot]@users.noreply.github.com>
+a37a162d | 🔥 Remove deprecated `openapi_prefix` and unused `**extra` from `FastAPI` (#16518)
+a17bd595 | 📝 Update release notes  [skip ci]
+4f940b1b | 📝 Document URL paths in templates (#16517)
+475b4663 | 📝 Update release notes  [skip ci]
+9528746e | 🔖 Release version 0.144.0 (#16516)  Co-authored-by: pr-submit[bot] <pr-submit[bot]@users.noreply.github.com>
+1884325c | ✨ Add WebSocket support to security dependencies (#10147)  Co-authored-by: pre-commit-ci-lite[bot] <117423508+pre-commit
+0ab3e037 | 📝 Update release notes  [skip ci]
+4bf5ee90 | 🔖 Release version 0.143.5 (#16515)  Co-authored-by: pr-submit[bot] <pr-submit[bot]@users.noreply.github.com>
+c18732cd | 📝 Update release notes  [skip ci]
+fab6eeac | 🐛 Fix handling of empty value for `byte` file list parameter (#9383)  Co-authored-by: Yurii Motov <yurii.motov.monte@gma
+6e9caf88 | 📝 Update release notes  [skip ci]
+b23d78f2 | 🔖 Release version 0.143.4 (#16513)  Co-authored-by: pr-submit[bot] <pr-submit[bot]@users.noreply.github.com>
+5bebde9c | ⬆️ Add httpx2 to optional dependencies (#16512)
+4c5dca92 | 📝 Update release notes  [skip ci]
+bb7f3142 | 🔖 Release version 0.143.3 (#16510)  Co-authored-by: pr-submit[bot] <pr-submit[bot]@users.noreply.github.com>
+d1fd422f | 🐛 Fix non-finite float serialization in JSONL and SSE streams (#16509)
+c34a14c6 | 📝 Update release notes  [skip ci]
+64efa4fe | 🎨 Update Python format in Markdown with Ruff (#16505)
+ba24dc3b | 🔖 Release version 0.143.2 (#16504)  Co-authored-by: pr-submit[bot] <pr-submit[bot]@users.noreply.github.com>
+d0282a38 | 🐛 Fix blocking frontend fallback file checks (#16503)
+0b919816 | 📝 Update release notes  [skip ci]
+98050eea | 📝 Update release notes  [skip ci]
+fd0614ca | 🌐 Update translations for zh-hant (update-outdated) (#16500)  Co-authored-by: pr-submit[bot] <pr-submit[bot]@users.norep
+6955ff74 | 🌐 Update translations for ja (update-outdated) (#16499)  Co-authored-by: pr-submit[bot] <pr-submit[bot]@users.noreply.gi
+f6f33b2c | 🌐 Update translations for zh (update-outdated) (#16501)  Co-authored-by: pr-submit[bot] <pr-submit[bot]@users.noreply.gi
+f1b65373 | 🌐 Update translations for hi (update-outdated) (#16498)  Co-authored-by: pr-submit[bot] <pr-submit[bot]@users.noreply.gi
+c253c7c2 | 🌐 Update translations for es (update-outdated) (#16497)  Co-authored-by: pr-submit[bot] <pr-submit[bot]@users.noreply.gi
+3df7809a | 🌐 Update translations for fr (update-outdated) (#16495)  Co-authored-by: pr-submit[bot] <pr-submit[bot]@users.noreply.gi
+dc2fc3e2 | 🌐 Update translations for ko (update-outdated) (#16496)  Co-authored-by: pr-submit[bot] <pr-submit[bot]@users.noreply.gi
+0957dada | 🌐 Update translations for de (update-outdated) (#16493)  Co-authored-by: pr-submit[bot] <pr-submit[bot]@users.noreply.gi
+d2a38886 | 🌐 Update translations for uk (update-outdated) (#16494)  Co-authored-by: pr-submit[bot] <pr-submit[bot]@users.noreply.gi
+b2edddb8 | 🌐 Update translations for tr (update-outdated) (#16490)  Co-authored-by: pr-submit[bot] <pr-submit[bot]@users.noreply.gi
+670e3710 | 🌐 Update translations for pt (update-outdated) (#16491)  Co-authored-by: pr-submit[bot] <pr-submit[bot]@users.noreply.gi
+d0282f20 | 🌐 Update translations for ru (update-outdated) (#16492)  Co-authored-by: pr-submit[bot] <pr-submit[bot]@users.noreply.gi
+c79be629 | ⬆ Bump pydantic-ai-slim from 2.49.0 to 2.53.0 (#16487)  Signed-off-by: dependabot[bot] <support@github.com> Co-authored-
+db04f5b7 | 📝 Update release notes  [skip ci]
+0c83cfae | 📝 Update release notes  [skip ci]
+aa1c3bac | 📝 Update release notes  [skip ci]
+0474a7e8 | 📝 Update release notes  [skip ci]
+4106c301 | 📝 Update release notes  [skip ci]
+f3567463 | 📝 Update release notes  [skip ci]
+d7b2da1e | 📝 Update release notes  [skip ci]
+690d934a | 📝 Update release notes  [skip ci]
+453b55fb | 📝 Update release notes  [skip ci]
+f6e585c8 | 📝 Update release notes  [skip ci]
+0799ccf2 | 📝 Update release notes  [skip ci]
+6f25da45 | 📝 Update release notes  [skip ci]
+bb97f3b7 | 📝 Update release notes  [skip ci]
+873fac7e | ⬆ Bump werkzeug from 3.1.6 to 3.1.9 (#16464)  Signed-off-by: dependabot[bot] <support@github.com> Co-authored-by: depend
+49a09a0d | 📝 Update release notes  [skip ci]
+4dda4625 | 🔖 Release version 0.143.1 (#16485)  Co-authored-by: pr-submit[bot] <pr-submit[bot]@users.noreply.github.com>
+5e6a1eec | 🐛 Fix included route metadata in `iter_route_contexts()` (#16484)
+bf18b23b | 📝 Update release notes  [skip ci]
+f5c6e9b4 | 🔖 Release version 0.143.0 (#16477)  Co-authored-by: pr-submit[bot] <pr-submit[bot]@users.noreply.github.com> Co-authored
+af889e40 | 💥 Require opt-in for automatic OpenTelemetry exporter setup (#16476)
+182c8b8c | 📝 Update release notes  [skip ci]
+9269f175 | 🔖 Release version 0.142.4 (#16471)  Co-authored-by: pr-submit[bot] <pr-submit[bot]@users.noreply.github.com>
+4e31a07b | 🐛 Isolate FastAPI telemetry for excluded requests (#16470)
+cb8dabcd | 🔖 Release version 0.142.3 (#16469)  Co-authored-by: pr-submit[bot] <pr-submit[bot]@users.noreply.github.com>
+6eae2f34 | 🐛 Cache OpenTelemetry tracers to preserve warning deduplication (#16468)
+78ede017 | 📝 Update release notes  [skip ci]
+787dc561 | 📝 Update release notes  [skip ci]
+e74b6e09 | 👷 Fix deprecated command in `bump-pre-commit-hooks` workflow (#16463)
+94918c1d | 📝 Update release notes  [skip ci]
+6e659e84 | 📝 Update release notes  [skip ci]
+923a78f6 | 📝 Remove HTML title from newsletter to avoid the tooltip (#16461)
+fa5daa88 | 📝 Update release notes  [skip ci]
+13a2afb9 | 📝 Embed the FastAPI and friends newsletter signup form (#16459)
+52159d7e | 📝 Update release notes  [skip ci]
+4713a344 | 🔧 Update sponsors: remove Render (#16457)
+467a1afd | 🌐 Update translations for hi (add-missing) (#16435)  Co-authored-by: pr-submit[bot] <pr-submit[bot]@users.noreply.github
+46817880 | 🌐 Update translations for tr (add-missing) (#16434)  Co-authored-by: pr-submit[bot] <pr-submit[bot]@users.noreply.github
+f548047b | 🌐 Update translations for zh (add-missing) (#16433)  Co-authored-by: pr-submit[bot] <pr-submit[bot]@users.noreply.github
+c03a4164 | 🌐 Update translations for zh-hant (add-missing) (#16432)  Co-authored-by: pr-submit[bot] <pr-submit[bot]@users.noreply.g
+39a68b97 | 🌐 Update translations for pt (add-missing) (#16431)  Co-authored-by: pr-submit[bot] <pr-submit[bot]@users.noreply.github
+80668be7 | 🌐 Update translations for de (add-missing) (#16430)  Co-authored-by: pr-submit[bot] <pr-submit[bot]@users.noreply.github
+c9721768 | 🌐 Update translations for uk (add-missing) (#16429)  Co-authored-by: pr-submit[bot] <pr-submit[bot]@users.noreply.github
+c1d73722 | 🌐 Update translations for ja (add-missing) (#16428)  Co-authored-by: pr-submit[bot] <pr-submit[bot]@users.noreply.github
+0379b4ad | 🌐 Update translations for ko (add-missing) (#16425)  Co-authored-by: pr-submit[bot] <pr-submit[bot]@users.noreply.github
+e2182602 | 🔨 Use `gpt-6-astra` model for translations (#16453)
+fe18c592 | 🌐 Update translations for es (add-missing) (#16426)  Co-authored-by: pr-submit[bot] <pr-submit[bot]@users.noreply.github
+5f9fc5c5 | 📝 Update release notes  [skip ci]
+9ee8f001 | 🌐 Update translations for fr (add-missing) (#16436)  Co-authored-by: pr-submit[bot] <pr-submit[bot]@users.noreply.github
+5eb71862 | ⬆ Bump the python-packages group across 1 directory with 14 updates (#16447)  Signed-off-by: dependabot[bot] <support@gi
+1fbfd595 | 📝 Update release notes  [skip ci]
+ef7841ae | 📝 Update release notes  [skip ci]
+ce63efcc | 📝 Update release notes  [skip ci]
+7d1a2800 | 📝 Update release notes  [skip ci]
+6156ed47 | 📝 Update release notes  [skip ci]
+53769f41 | 📝 Update release notes  [skip ci]
+144f45d7 | 📝 Update release notes  [skip ci]
+1ecca849 | 📝 Update release notes  [skip ci]
+86a5dcfc | 📝 Update release notes  [skip ci]
+823703cb | 📝 Update release notes  [skip ci]
+80bb4b23 | 📝 Update release notes  [skip ci]
+190bfa51 | 🌐 Update translations for ru (add-missing) (#16427)  Co-authored-by: pr-submit[bot] <pr-submit[bot]@users.noreply.github
+02912c3f | 📝 Update release notes  [skip ci]
+26dbe0b0 | 📝 Update release notes  [skip ci]
+cced85bc | 🌐 Update Russian LLM-prompt (#16449)
+e6942531 | 📝 Update release notes  [skip ci]
+57c50dae | ⬆ Bump starlette from 1.6.0 to 1.7.0 (#16440)  Signed-off-by: dependabot[bot] <support@github.com> Co-authored-by: depen
+6d1c9e53 | ⬆ Bump pyjwt from 2.13.0 to 2.15.0 (#16423)  Signed-off-by: dependabot[bot] <support@github.com> Co-authored-by: dependa
+f93c6efe | ⬆ Bump gitpython from 3.1.60 to 3.1.62 (#16444)  Signed-off-by: dependabot[bot] <support@github.com> Co-authored-by: dep
+497b784c | 👥 Update FastAPI GitHub topic repositories (#16443)  Co-authored-by: pr-submit[bot] <pr-submit[bot]@users.noreply.github
+37247fe6 | 👥 Update FastAPI People - Sponsors (#16437)  Co-authored-by: pr-submit[bot] <pr-submit[bot]@users.noreply.github.com>
+d36f21b9 | ⬆ Bump pre-commit hooks (#16442)  Co-authored-by: pr-submit[bot] <pr-submit[bot]@users.noreply.github.com> Co-authored-b
+5e47200d | ⬆ Bump urllib3 from 2.7.0 to 2.8.0 (#16445)  Signed-off-by: dependabot[bot] <support@github.com> Co-authored-by: dependa
+b3b47c6c | ⬆ Bump the github-actions group with 3 updates (#16438)  Signed-off-by: dependabot[bot] <support@github.com> Co-authored
+28a20610 | 📝 Update release notes  [skip ci]
+487b860a | 📝 Update release notes  [skip ci]
+27a0ea5c | 📝 Update release notes  [skip ci]
+6921e0d1 | 📝 Update release notes  [skip ci]
+28f19616 | 📝 Update release notes  [skip ci]
+5f361e3a | 📝 Update release notes  [skip ci]
+e6ee235f | 📝 Update release notes  [skip ci]
+462c575e | 📝 Update release notes  [skip ci]
+33d411db | 📝 Update release notes  [skip ci]
+e73f34e3 | 📝 Update skill, use Asyncer for blocking code in threads (#16420)
+78c4324f | 🔖 Release version 0.142.2 (#16419)  Co-authored-by: pr-submit[bot] <pr-submit[bot]@users.noreply.github.com>
+1d4953d2 | 🐛 Allow startup when automatic OpenTelemetry configuration fails (#16418)
+2579ed0d | 📝 Update release notes  [skip ci]
+3e33a03b | 🔖 Release version 0.142.1 (#16415)  Co-authored-by: pr-submit[bot] <pr-submit[bot]@users.noreply.github.com>
+12ea7f5a | 📝 Update release notes  [skip ci]
+ac88f563 | 🐛 Fix repeated endpoint wrapping in included routers (#16414)
+bd411281 | 🔖 Release version 0.142.0 (#16411)  Co-authored-by: pr-submit[bot] <pr-submit[bot]@users.noreply.github.com>
+4b3949cd | ✨ Add native OpenTelemetry support (#16403)
+7aa21e53 | 📝 Update release notes  [skip ci]
+79d42b21 | ✅ Fix frontend test timeout with Starlette Git (#16408)
+c30032a1 | 📝 Update release notes  [skip ci]
+a3d205bf | 📝 Update release notes  [skip ci]
+39c9a473 | 🔧 Update sponsors: remove Permit.io (#16406)
+d4efcba2 | ⬆ Bump anyio from 4.12.1 to 4.14.2 (#16375)  Signed-off-by: dependabot[bot] <support@github.com> Co-authored-by: dependa
+192b1219 | 📝 Update release notes  [skip ci]
+ad263df5 | ⬆ Bump the python-packages group across 1 directory with 15 updates (#16285)  Signed-off-by: dependabot[bot] <support@gi
+fcf472e9 | ⬆ Bump starlette from 1.3.1 to 1.6.0 (#16289)  Signed-off-by: dependabot[bot] <support@github.com> Co-authored-by: depen
+45762fc4 | ⬆ Bump annotated-doc from 0.0.4 to 0.0.5 (#16288)  Signed-off-by: dependabot[bot] <support@github.com> Co-authored-by: d
+1459633d | ⬆ Bump typing-inspection from 0.4.2 to 0.4.4 (#16286)  Signed-off-by: dependabot[bot] <support@github.com> Co-authored-b
+87ce65f0 | ⬆ Bump fastar from 0.11.0 to 0.12.0 (#16287)  Signed-off-by: dependabot[bot] <support@github.com> Co-authored-by: depend
+50113da1 | 📝 Update release notes  [skip ci]
+042c33c0 | ⬆ Bump the github-actions group with 5 updates (#16284)  Signed-off-by: dependabot[bot] <support@github.com> Co-authored
+965b7222 | 📝 Update release notes  [skip ci]
+fc5f36b1 | 📝 Update release notes  [skip ci]
+4f0855f4 | 📝 Update release notes  [skip ci]
+ed92e366 | 📝 Update release notes  [skip ci]
+a18233ff | 📝 Update release notes  [skip ci]
+1b973b63 | ⬆ Bump pre-commit hooks (#16290)  Co-authored-by: pr-submit[bot] <pr-submit[bot]@users.noreply.github.com>
+2b398792 | 👥 Update FastAPI GitHub topic repositories (#16291)  Co-authored-by: pr-submit[bot] <pr-submit[bot]@users.noreply.github
+b93bf331 | 📝 Update release notes  [skip ci]
+68ba7520 | 📝 Update release notes  [skip ci]
+a4ecdd06 | 👥 Update FastAPI People - Sponsors (#16282)  Co-authored-by: pr-submit[bot] <pr-submit[bot]@users.noreply.github.com>
+c17a0820 | 📝 Update release notes  [skip ci]
+c5672180 | ⬆️ Bump Typer min version to 0.26.1 (#16252)
+49033471 | 📝 Update release notes  [skip ci]
+60bd125b | ⬆️ Bump `setup-uv` action to `10.0.1` (#16249)
+9a8a13f5 | 📝 Update release notes  [skip ci]
+452e5268 | 🌐 Update translations for hi (update-outdated) (#16212)  Co-authored-by: pr-submit[bot] <pr-submit[bot]@users.noreply.gi
+28634457 | 🌐 Update translations for ru (update-outdated) (#16210)  Co-authored-by: pr-submit[bot] <pr-submit[bot]@users.noreply.gi
+5e5e80df | 🌐 Update translations for zh-hant (update-outdated) (#16211)  Co-authored-by: pr-submit[bot] <pr-submit[bot]@users.norep
+8e898965 | 🌐 Update translations for uk (update-outdated) (#16208)  Co-authored-by: pr-submit[bot] <pr-submit[bot]@users.noreply.gi
+a07bdb2a | 🌐 Update translations for de (update-outdated) (#16209)  Co-authored-by: pr-submit[bot] <pr-submit[bot]@users.noreply.gi
+cf816469 | 🌐 Update translations for tr (update-outdated) (#16207)  Co-authored-by: pr-submit[bot] <pr-submit[bot]@users.noreply.gi
+8be56794 | 🌐 Update translations for ja (update-outdated) (#16206)  Co-authored-by: pr-submit[bot] <pr-submit[bot]@users.noreply.gi
+ea2514fd | 🌐 Update translations for fr (update-outdated) (#16205)  Co-authored-by: pr-submit[bot] <pr-submit[bot]@users.noreply.gi
+a77d04a2 | 🌐 Update translations for zh (update-outdated) (#16204)  Co-authored-by: pr-submit[bot] <pr-submit[bot]@users.noreply.gi
+0a7c77b8 | 🌐 Update translations for es (update-outdated) (#16203)  Co-authored-by: pr-submit[bot] <pr-submit[bot]@users.noreply.gi
+d7270bbc | 🌐 Update translations for pt (update-outdated) (#16202)  Co-authored-by: pr-submit[bot] <pr-submit[bot]@users.noreply.gi
+c3f316b7 | 📝 Update release notes  [skip ci]
+f369914b | 📝 Update release notes  [skip ci]
+97a99726 | 📝 Update release notes  [skip ci]
+60f8b35d | 📝 Update release notes  [skip ci]
+47fed850 | 📝 Update release notes  [skip ci]
+77a24c13 | 🌐 Update translations for ko (update-outdated) (#16201)  Co-authored-by: pr-submit[bot] <pr-submit[bot]@users.noreply.gi
+aec06450 | 📝 Update release notes  [skip ci]
+90e992a9 | 📝 Update release notes  [skip ci]
+0a6dae53 | 📝 Update release notes  [skip ci]
+8e8103b6 | 📝 Update release notes  [skip ci]
+c44617dc | 📝 Update release notes  [skip ci]
+02d6349d | 📝 Update release notes  [skip ci]
+30a2a894 | 📝 Update release notes  [skip ci]
+24ecb120 | 👷 Update translation PR branches with PR Push (#16224)
+80257cb8 | 📝 Update release notes  [skip ci]
+66b2c5a9 | 📝 Update release notes  [skip ci]
+b26a476a | ⏪️ Restore `commit_in_place` input in `translate.yml` (#16216)
+6988aa68 | 📱 Improve mobile responsiveness of conference rail (#16196)
+541e6aa1 | 🔥 Remove unused image (#16195)
+ad24bc87 | ♻️ Remove conf section and add event banner (#16193)
+a1fa70d4 | 📝 Update release notes  [skip ci]
+13a5f34d | 📝 Update release notes  [skip ci]
+fb1f3489 | 📝 Update release notes  [skip ci]
+cdbb6605 | 👷 Migrate automatic labels to Latest Changes (#16185)
+f336ff83 | 📝 Update release notes  [skip ci]
+613089ea | 👷 Fix branch name in `zizmor.yml` workflow (`main` -> `master`) (#16178)
+0e6342d9 | 📝 Update release notes  [skip ci]
+d4b62c7f | 👷 Remove legacy label check (#16180)
+3e8d1526 | 📝 Update release notes  [skip ci]
+b963df29 | ⬆ Bump pymdown-extensions from 11.0 to 11.0.1 (#16162)  Signed-off-by: dependabot[bot] <support@github.com> Co-authored-
+aa92203c | ⬆ Bump gitpython from 3.1.57 to 3.1.58 (#16157)  Signed-off-by: dependabot[bot] <support@github.com> Co-authored-by: dep
+a9134f62 | 📝 Update release notes  [skip ci]
+6a600229 | 📝 Update release notes  [skip ci]
+051d1156 | 🌐 Update translations for ko (update-outdated) (#16171)  Co-authored-by: pr-submit[bot] <pr-submit[bot]@users.noreply.gi
+591a4f81 | 🔐 Use PR Submit for automated updates (#16172)
+b43dc5e1 | 🔐 Use PR Submit for translations (#16168)
+244d6630 | 📝 Update release notes  [skip ci]
+a269cf40 | 👥 Update FastAPI People - Sponsors (#16175)  Co-authored-by: pr-submit[bot] <pr-submit[bot]@users.noreply.github.com>
+1dd2cc21 | 📝 Update release notes  [skip ci]
+d353359c | 🐛 Fix Sponsors Git authentication (#16174)
+7bb06b01 | 📝 Update release notes  [skip ci]
+f0ce4db9 | 👥 Update FastAPI GitHub topic repositories (#16173)  Co-authored-by: pr-submit[bot] <pr-submit[bot]@users.noreply.github
+eb63bd16 | 📝 Update release notes  [skip ci]
+4defb3e8 | 📝 Update release notes  [skip ci]
+ffa9af95 | 📝 Update release notes  [skip ci]
+3abff4ec | 📝 Update release notes  [skip ci]
+b35a7c39 | ⬆️ Raise pytest-xdist minimum (#16170)
+5cd0678f | 🔐 Use PR Submit for pull requests (#16167)
+da2f0943 | 👷 Use GitHub CLI for Git authentication (#16166)
+0c2b6aaf | 📝 Update release notes  [skip ci]
+c8d33d39 | 📝 Update release notes  [skip ci]
+22c2d0e5 | 📝 Update release notes  [skip ci]
+f551e5b2 | 👷 Use PR Push commit identity (#16164)
+b5e1562a | 🔒 Replace pre-commit PAT with PR Push (#16161)
+4ea76759 | 📝 Update release notes  [skip ci]
+c39c4566 | 👷 Disable saving Zensical's `.cache` in `build-docs.yml` (#16156)
+15410ee4 | 📝 Update release notes  [skip ci]
+1671234c | 🔥 Remove the old Latest Changes workflow (#16148)
+a375f6b9 | 📝 Update release notes  [skip ci]
+84fc3860 | ⬆ Bump the python-packages group with 12 updates (#16121)  Signed-off-by: dependabot[bot] <support@github.com> Co-author
+f375af66 | ⬆ Bump cryptography from 48.0.1 to 50.0.0 (#16142)  Signed-off-by: dependabot[bot] <support@github.com> Co-authored-by: 
+0622a151 | 📝 Update release notes  [skip ci]
+574a0db7 | 📝 Update release notes  [skip ci]
+1546df20 | ⬆ Bump gitpython from 3.1.54 to 3.1.57 (#16141)  Signed-off-by: dependabot[bot] <support@github.com> Co-authored-by: dep
+42a41db1 | 📝 Update release notes  [skip ci]
+041f7bc7 | 🐛 Use buttons for Termynal controls (#16132)
+153c54c9 | 📝 Update release notes  [skip ci]
+0fc78559 | ⬆ Bump the github-actions group with 6 updates (#16120)  Signed-off-by: dependabot[bot] <support@github.com> Co-authored
+b101622e | 📝 Update release notes  [skip ci]
+d9123007 | 👥 Update FastAPI GitHub topic repositories (#16122)  Co-authored-by: github-actions[bot] <github-actions[bot]@users.nore
+da99e2eb | 👥 Update FastAPI People - Sponsors (#16119)  Co-authored-by: github-actions[bot] <github-actions[bot]@users.noreply.gith
+4ef68e86 | 📝 Update release notes  [skip ci]
+549f26a5 | 📝 Update release notes  [skip ci]
+d6235443 | 🐛 Fix support for background tasks and headers from dependencies in `app.frontend()` (#16105)
+8a1f8768 | 📝 Document `FASTAPI_ENV` in FastAPI CLI guide (#16104)
+95f8322e | 🔖 Release version 0.141.1 (#16106)  Co-authored-by: github-actions[bot] <github-actions[bot]@users.noreply.github.com>
+f137944c | 📝 Update release notes  [skip ci]
+5429fed8 | ✨ Add `app.frontend(check_dir="auto")`, to make local development more convenient with `fastapi dev` (#16102)
+1d211b9c | 📝 Update release notes  [skip ci]
+c7e7b651 | 🔖 Release version 0.141.0 (#16103)  Co-authored-by: github-actions[bot] <github-actions[bot]@users.noreply.github.com>
+6bceb840 | 📝 Update release notes  [skip ci]
+e92a0dc3 | 🐛 Fix `status_code` being ignored for SSE and JSONL streaming endpoints (#15937)  Co-authored-by: pre-commit-ci-lite[bot
+4f0152c0 | 📝 Add API reference page for fastapi.sse (#15930)  Co-authored-by: Cursor <cursoragent@cursor.com>
+0f3e7bd6 | 🐛 Fix line splitting in `format_sse_event` to comply with SSE spec (#15515)  Co-authored-by: pre-commit-ci-lite[bot] <11
+d6537f77 | 🐛 Fix `response_model_*` params ignored for non-generator endpoints with `Iterable[..]` return type (#15093)  Co-authore
+0f3d3b2f | 🔖 Release version 0.140.10 (#16093)  Co-authored-by: github-actions[bot] <github-actions[bot]@users.noreply.github.com>
+65e42bd5 | 🐛 Fix handling sequences with nested Annotated types (#14874)  Co-authored-by: Sebastián Ramírez <tiangolo@gmail.com>
+628663f4 | 🔖 Release version 0.140.13 (#16096)  Co-authored-by: github-actions[bot] <github-actions[bot]@users.noreply.github.com>
+0a4cd1c7 | 🐛 Preserve pytest exit code in regression check (#16091)
+0b54fd00 | 📝 Update release notes  [skip ci]
+6215d8a6 | 📝 Update release notes  [skip ci]
+12242c4f | 📝 Fix `format_sse_event` docstring rendering of `\n\n` terminator (#15613)  Co-authored-by: Yurii Motov <109919500+Yurii
+70a8f3dd | 📝 Update release notes  [skip ci]
+5f255058 | 🔖 Release version 0.140.12 (#16095)  Co-authored-by: github-actions[bot] <github-actions[bot]@users.noreply.github.com>
+76e2c833 | 📝 Update release notes  [skip ci]
+31ce3cb8 | 🔖 Release version 0.140.11 (#16094)  Co-authored-by: github-actions[bot] <github-actions[bot]@users.noreply.github.com>
+4a01c7f1 | 📝 Update release notes  [skip ci]
+5e8b7f1c | ⬆ Bump gitpython from 3.1.50 to 3.1.54 (#16047)  Signed-off-by: dependabot[bot] <support@github.com> Co-authored-by: dep
+53363a6b | ⬆ Bump pymdown-extensions from 10.21.3 to 11.0 (#16048)  Signed-off-by: dependabot[bot] <support@github.com> Co-authored
+ba86fc13 | ⬆ Bump pyasn1 from 0.6.3 to 0.6.4 (#16045)  Signed-off-by: dependabot[bot] <support@github.com> Co-authored-by: dependab
+584efa09 | 📝 Update release notes  [skip ci]
+9db32027 | 📝 Update release notes  [skip ci]
+d3cd6054 | 🐛 Accept any base test failure as regression (#16092)
+19a461a1 | 📝 Update release notes  [skip ci]
+64ae6c97 | 📝 Update release notes  [skip ci]
+7d123d95 | ✅ Test PR regressions against base code (#16090)
+6b6c0326 | 🔖 Release version 0.140.9 (#16089)  Co-authored-by: github-actions[bot] <github-actions[bot]@users.noreply.github.com>
+506eba8a | 📝 Update release notes  [skip ci]
+aadfcce7 | 🐛 Fix `exclude_defaults` not propagated to dict keys and values in `jsonable_encoder` (#16043)  Co-authored-by: Sebastiá
+ad03e117 | 🐛 Fix stream item type lost when using `include_router()` (#15077)  Co-authored-by: Alexander Rauhut <alexander.rauhut@a
+4ffd4517 | 📝 Update release notes  [skip ci]
+c4e91df6 | 📝 Update release notes  [skip ci]
+8b041fe9 | 📝 Update release notes  [skip ci]
+773342f9 | 🔖 Release version 0.140.8 (#16088)  Co-authored-by: github-actions[bot] <github-actions[bot]@users.noreply.github.com>
+fd557905 | 📝 Update release notes  [skip ci]
+24c2a9fd | ⬆️ Upgrade latest-changes to 0.7.1 (#16077)
+3d3c6913 | 👷 Add OpenAPI dependency benchmarks (#16075)
+98b12fe5 | 🔖 Release version 0.140.7 (#16078)  Co-authored-by: github-actions[bot] <github-actions[bot]@users.noreply.github.com>
+e7728944 | 📝 Update release notes  [skip ci]
+add1d268 | 📝 Update release notes  [skip ci]
+7bcb78d1 | ⚡️ Avoid flattening dependencies for OpenAPI (#16076)
+87095aa5 | 📝 Update release notes  [skip ci]
+bcd4e895 | 🔖 Release version 0.140.6 (#16074)  Co-authored-by: github-actions[bot] <github-actions[bot]@users.noreply.github.com>
+27c922c4 | 📝 Update release notes  [skip ci]
+cc96fd3a | ⚡️ Avoid flattening dependencies for request parameters, mainly for OpenAPI (#16073)
+8069eadf | ⚡️ Stop retaining flat dependency trees (#16065)  Co-authored-by: Marcelo Trylesinski <marcelotryle@gmail.com>
+ac068db6 | 🔖 Release version 0.140.5 (#16072)  Co-authored-by: github-actions[bot] <github-actions[bot]@users.noreply.github.com>
+6be87d13 | 📝 Update release notes  [skip ci]
+23e4a104 | ⚡️ Avoid flattening dependencies for body fields (#16071)
+7ac0f1b5 | 🔖 Release version 0.140.4 (#16070)  Co-authored-by: github-actions[bot] <github-actions[bot]@users.noreply.github.com>
+44e4eeaa | 📝 Update release notes  [skip ci]
+7134121a | ⚡️ Skip unused dependency repeat bookkeeping (#16069)
+415d37fa | 🔖 Release version 0.140.3 (#16068)  Co-authored-by: github-actions[bot] <github-actions[bot]@users.noreply.github.com>
+ca353d72 | 📝 Update release notes  [skip ci]
+d012979f | ⚡️ Avoid repeated dependency flattening in OpenAPI (#16067)
+051dfedd | 🔖 Release version 0.140.2 (#16066)  Co-authored-by: github-actions[bot] <github-actions[bot]@users.noreply.github.com>
+e9980492 | 📝 Update release notes  [skip ci]
+3e310c90 | 🔖 Release version 0.140.1 (#16063)  Co-authored-by: github-actions[bot] <github-actions[bot]@users.noreply.github.com>
+2b4349d6 | 📝 Update release notes  [skip ci]
+2f34b907 | 👷 Add new memory benchmark (#16064)
+43eafc6a | 📝 Update release notes  [skip ci]
+65ef53ae | ♻️ Update the lru_cache limit for dependencies to account for large apps (#16062)
+255b9129 | 🔖 Release version 0.140.0 (#16050)  Co-authored-by: github-actions[bot] <github-actions[bot]@users.noreply.github.com>
+892eacd2 | 📝 Update release notes  [skip ci]
+02708295 | ⚡️ Reduce memory usage in dependencies (#16049)
+ae031be7 | 📝 Update release notes  [skip ci]
+f3644b33 | 📝 Fix links in docs (#15967)  Co-authored-by: Sebastián Ramírez <tiangolo@gmail.com>
+1e24ca0e | 📝 Update release notes  [skip ci]
+513c3963 | 👷 Add CI memory benchmark (#16046)
+4f155486 | 📝 Add Library Skills documentation (#16041)
+a64dfbbd | 📝 Update release notes  [skip ci]
+704fbe14 | 📝 Update release notes  [skip ci]
+1c83302d | 📝 Update docs to use uv projects by default (#16032)
+345d44b0 | 👥 Update FastAPI People - Sponsors (#16027)  Co-authored-by: github-actions[bot] <github-actions[bot]@users.noreply.gith
+7d210a4a | 📝 Update release notes  [skip ci]
+e735449b | 📝 Restructure FastAPI People and related pages (#16015)
+afe41126 | 📝 Update release notes  [skip ci]
+7f05e26d | 🔥 Remove now-obsolete scripts to generate data for FastAPI People (#16016)
+efcf8a18 | 📝 Update release notes  [skip ci]
+7fe315c2 | 🐛 Refactor router route building to make it thread-safe, mainly relevant for tests running in parallel threads (uncommon
+866b7a3d | 🔖 Release version 0.139.2 (#16014)  Co-authored-by: github-actions[bot] <github-actions[bot]@users.noreply.github.com>
+7b3effea | 📝 Update release notes  [skip ci]
+eb75fd07 | 🐛 Fix frontend fallback support for doted paths like `/users/john.doe` (#16011)
+c48e67b1 | 🔖 Release version 0.139.1 (#16012)  Co-authored-by: github-actions[bot] <github-actions[bot]@users.noreply.github.com>
+2acc4fbf | 📝 Update release notes  [skip ci]
+e24d44cc | 📝 Fix topic repository list not being displayed and `skip_users` not being applied (#15995)
+9b8410bd | 📝 Update release notes  [skip ci]
+8f932067 | 🌐 Update translations for tr (update-outdated) (#16005)  Co-authored-by: github-actions[bot] <github-actions[bot]@users.
+5ca69d46 | 🌐 Update translations for zh-hant (update-outdated) (#15996)  Co-authored-by: github-actions[bot] <github-actions[bot]@u
+1bea4055 | 🌐 Update translations for fr (update-outdated) (#16006)  Co-authored-by: github-actions[bot] <github-actions[bot]@users.
+362c6f1d | 🌐 Update translations for de (update-outdated) (#15999)  Co-authored-by: github-actions[bot] <github-actions[bot]@users.
+10f30b84 | 🌐 Update translations for ko (update-outdated) (#16004)  Co-authored-by: github-actions[bot] <github-actions[bot]@users.
+4cb38a48 | 🌐 Update translations for zh (update-outdated) (#16001)  Co-authored-by: github-actions[bot] <github-actions[bot]@users.
+745d3d22 | 🌐 Update translations for uk (update-outdated) (#16003)  Co-authored-by: github-actions[bot] <github-actions[bot]@users.
+3a8ab1f7 | 🌐 Update translations for ja (update-outdated) (#15998)  Co-authored-by: github-actions[bot] <github-actions[bot]@users.
+1d02512c | 🌐 Update translations for pt (update-outdated) (#16000)  Co-authored-by: github-actions[bot] <github-actions[bot]@users.
+24a957b5 | 🌐 Update translations for es (update-outdated) (#15997)  Co-authored-by: github-actions[bot] <github-actions[bot]@users.
+2ebfb7a7 | 🌐 Update translations for ru (update-outdated) (#16002)  Co-authored-by: github-actions[bot] <github-actions[bot]@users.
+93b78f86 | 📝 Update release notes  [skip ci]
+b959b443 | 📝 Update release notes  [skip ci]
+20d332cb | 📝 Update release notes  [skip ci]
+061eb100 | 📝 Update release notes  [skip ci]
+38c66860 | 📝 Update release notes  [skip ci]
+3330e247 | 📝 Update release notes  [skip ci]
+569630f6 | 📝 Update release notes  [skip ci]
+8458d35c | 📝 Update release notes  [skip ci]
+75bdc462 | 📝 Update release notes  [skip ci]
+c29b4a17 | 📝 Update release notes  [skip ci]
+b10d3dac | 📝 Update release notes  [skip ci]
+37ccca3e | 🌐 Update translations for hi (add-missing) (#15990)  Co-authored-by: github-actions[bot] <github-actions[bot]@users.nore
+027f2722 | 📝 Update release notes  [skip ci]
+64fc8a45 | 📝 Update release notes  [skip ci]
+e5d61c34 | 🌐 Update translations for hi (add-missing) (#15925)  Co-authored-by: github-actions[bot] <github-actions[bot]@users.nore
+9405816f | ⬆ Bump the python-packages group across 1 directory with 6 updates (#15981)  Signed-off-by: dependabot[bot] <support@git
+87bbab1b | ⬆ Bump typing-extensions from 4.15.0 to 4.16.0 (#15982)  Signed-off-by: dependabot[bot] <support@github.com> Co-authored
+2b0b417c | ⬆ Bump the github-actions group across 1 directory with 4 updates (#15983)  Signed-off-by: dependabot[bot] <support@gith
+ef3f1ac9 | ⬆ Bump pre-commit hooks (#15985)  Co-authored-by: github-actions[bot] <github-actions[bot]@users.noreply.github.com>
+b75bd318 | 👷 Use `FASTAPI_LATEST_CHANGES` token in `bump-pre-commit-hooks` workflow (#15984)
+b1346bb1 | 📝 Update release notes  [skip ci]
+fd4c4cfc | 📝 Update release notes  [skip ci]
+b335c906 | 📝 Update release notes  [skip ci]
+8bd15277 | 👷 Add GH workflow to bump pre-commit hook versions (#15873)
+59e4a1c8 | 🔧 Set Dependabot schedule interval to "monthly" (#15874)
+c9d88e33 | 📝 Update release notes  [skip ci]
+cf93cc62 | 📝 Update release notes  [skip ci]
+c8704793 | 📝 Update release notes  [skip ci]
+424f6b3c | 📝 Update release notes  [skip ci]
+1e60e329 | ⬆ Bump CodSpeedHQ/action from 4.17.6 to 4.18.1 in the github-actions group (#15950)  Signed-off-by: dependabot[bot] <sup
+74963395 | ⬆ Bump the python-packages group with 8 updates (#15952)  Signed-off-by: dependabot[bot] <support@github.com> Co-authore
+7cb06f36 | 📝 Update release notes  [skip ci]
+fb53e1df | 📝 Update release notes  [skip ci]
+4cafad58 | 🔧 Update sponsors: add TutorCruncher (#15947)
+3f3354a9 | 📝 Update release notes  [skip ci]
+787e11b4 | 👷 Fix notify translations checkout target (#15933)
+f500ef13 | 👷 Fix latest-changes checkout target (#15932)
+dd17e4f7 | 📝 Update release notes  [skip ci]
+68c02766 | 📝 Update release notes  [skip ci]
+28c6fa11 | 🔧 Update sponsors: remove RapidProxy (#15929)
+fdfd5091 | 📝 Update release notes  [skip ci]
+9c913b7b | ⬆️ Update issue-manager to 0.8.1 (#15928)
+0475b62f | 📝 Update release notes  [skip ci]
+a52b4b92 | ⬆️ Update latest-changes to 0.6.1 (#15926)
+f9816e4a | 📝 Update release notes  [skip ci]
+b0708dcb | 🌐 Fix language-specific translation prompt for Russian language (#15924)
+33299e22 | 📝 Update release notes  [skip ci]
+72726acc | 🌐 Update translations for hi (add-missing) (#15797)  Co-authored-by: github-actions[bot] <github-actions[bot]@users.nore
+d27fe5cf | 📝 Update release notes  [skip ci]
+91df2c20 | 🌐 Update `llm-prompt.md` for Hindi (#15810)
+ae59432d | 📝 Update release notes  [skip ci]
+319be508 | ✨ Support dependencies in `app.frontend()`, e.g. for automatic cookie authentication for the frontend (#15908)
+d30a3ebf | 👥 Update FastAPI People - Experts (#15909)  Co-authored-by: github-actions[bot] <github-actions[bot]@users.noreply.githu
+cecd96d9 | 🔖 Release version 0.139.0 (#15910)  Co-authored-by: github-actions[bot] <github-actions[bot]@users.noreply.github.com>
+aea66093 | 📝 Update release notes  [skip ci]
+66a90f6e | 📝 Update release notes  [skip ci]
+122f1b58 | 📝 Update release notes  [skip ci]
+
+===== q34: What topics do the recent pull requests focus on?
+-- draft reference: Pull requests are dominated by automated release PRs, dependency bumps from dependabot and documentation translations. Among the rest, bug fixes are the largest group (validation and serialization edge cases such as non-finite floats returning 500 instead of 422, stale endpoint context caches, 205 responses with stale Content-Length, streaming/SSE response models), followed by documentation fixes, new tests and smaller features. Many community PRs, including duplicates for the same issue, were closed without merging.
+-- rows:
+16613 | ⬆ Bump graphql-core from 3.2.7 to 3.2.12
+16612 | ⬆ Bump gitpython from 3.1.62 to 3.2.1
+16611 | ⬆ Bump black from 26.5.1 to 26.10.1
+16609 | ⬆ Bump fastmcp-slim from 3.3.1 to 3.4.10
+16610 | ⬆ Bump opentelemetry-api from 1.44.0 to 1.45.1
+16606 | 🔖 Release version 0.162.0
+16605 | 🐛 Restore default handling for omitted boolean form fields
+16604 | git@github.com:microsoft/openjdk-jdk.git
+16600 | Support hyphenated headers with AliasChoices and populate_by_name
+16599 | 🔖 Release version 0.161.1
+16598 | 🐛 Fix OpenAPI schemas for standalone nullable form unions
+16597 | 🔖 Release version 0.161.0
+16596 | ✨ Add support for combining unions of form models
+16595 | 🔖 Release version 0.160.0
+16594 | 🐛 Apply each parameter model's `extra` configuration to sibling fields
+16589 | 🐛 Fix `include_in_schema=False` ignored for fields of `Query`, `Header` and `Cookie` parameter models
+16588 | 🔖 Release version 0.159.1
+16586 | ✨ Add support for optional unions of form models
+16585 | 🔖 Release version 0.159.0
+16584 | ✨ Add support for optional query, header, and cookie parameter models
+16583 | 🔖 Release version 0.158.2
+16582 | ✨ Add support for optional form models
+16580 | 🔖 Release version 0.158.1
+16579 | 🐛 Preserve form media types in OpenAPI
+16578 | 🔖 Release version 0.158.0
+16577 | ✨ Add support for combining form models
+16575 | Return 422 instead of crashing when a validation error carries a non-UTF-8 body
+16574 | 🔖 Release version 0.157.0
+16573 | ✨ Add support for combining query, header, and cookie parameter models
+16572 | ✅ Share one portal across websocket sessions in tutorial003 test
+16571 | ⬆ Bump certifi from 2026.1.4 to 2026.10.19
+16570 | 👷 Remove translation notifications and approval labeling
+16569 | 📝 Clarify boolean query parameter parsing
+16568 | 📝 Clarify nullable query parameters and path parameter defaults
+16567 | 🔖 Release version 0.156.8
+16566 | 🐛 Preserve uploaded file positions when converting to `bytes`
+16565 | 🔖 Release version 0.156.7
+16564 | 🐛 Fix validation error locations for form and file `AliasChoices`
+16563 | 🔖 Release version 0.156.6
+16562 | 🐛 Respect model alias settings for query, header, and cookie parameters
+16561 | 🔖 Release version 0.156.5
+16560 | 🐛 Fix `AliasChoices` for path parameters
+16559 | 🐛 Fix `AliasChoices` for named JSON body parameters
+16558 | 🔖 Release version 0.156.4
+16557 | 🐛 Fix `AliasChoices` extraction for form models
+16556 | 🔖 Release version 0.156.3
+16555 | 🐛 Fix `AliasChoices` for query parameters, headers, and cookies
+16554 | 🔖 Release version 0.156.2
+16553 | 🐛 Preserve Pydantic field metadata in inferred request parameters
+16552 | Update label for web search in discussion template
+16550 | 🔖 Release version 0.156.1
+16549 | 🐛 Preserve Pydantic field metadata when request options are omitted
+16548 | 🔖 Release version 0.156.0
+16547 | 🐛 Preserve Pydantic `Field()` attributes in request parameters
+16546 | 🔖 Release version 0.155.0
+16545 | 🔥 Remove deprecated `**extra` from request parameters
+16544 | 🔖 Release version 0.154.0
+16542 | ✨ Add Pydantic validation options to request parameters
+16541 | 🔖 Release version 0.153.0
+16540 | 🐛 Apply browser form handling to unions of Pydantic models
+16539 | 🔖 Release version 0.152.0
+16538 | 🐛 Fix header model validation errors to report HTTP header names
+16537 | 🔖 Release version 0.151.0
+16536 | 🐛 Distinguish JSON null from omitted body values
+16535 | 🔖 Release version 0.150.0
+16534 | 🐛 Treat unselected browser file inputs as missing
+16532 | Test nested custom encoders in jsonable_encoder
+16531 | 🔖 Release version 0.149.0
+16529 | 🐛 Treat empty scalar values as missing in form models
+16528 | 🔖 Release version 0.148.0
+16527 | 🐛 Fix default handling for request parameters and models
+16526 | ➖ Drop `pydantic-ai` dependency, use `pydantic-ai-slim[openai]` instead
+16525 | 🐛 Fix data-aware default_factory in parameter models
+16524 | 🔖 Release version 0.147.0
+16523 | 🐛 Treat omitted boolean form fields as False
+16521 | 🔖 Release version 0.146.0
+16520 | 🗑️ Deprecate the `root_path` parameter in `FastAPI`
+16519 | 🔖 Release version 0.145.0
+16518 | 🔥 Remove deprecated `openapi_prefix` and unused `**extra` from `FastAPI`
+16517 | 📝 Document URL paths in templates
+16516 | 🔖 Release version 0.144.0
+16515 | 🔖 Release version 0.143.5
+16514 | ⬆ Bump mcp from 1.26.0 to 1.30.0
+16513 | 🔖 Release version 0.143.4
+16512 | ⬆️ Add httpx2 to optional dependencies
+16511 | 📝 Fix broken installation guide link
+16510 | 🔖 Release version 0.143.3
+16509 | 🐛 Fix non-finite float serialization in JSONL and SSE streams
+16505 | 🎨 Update Python format in Markdown with Ruff
+16504 | 🔖 Release version 0.143.2
+16503 | 🐛 Fix blocking frontend fallback file checks
+16501 | 🌐 Update translations for zh (update-outdated)
+16500 | 🌐 Update translations for zh-hant (update-outdated)
+16499 | 🌐 Update translations for ja (update-outdated)
+16498 | 🌐 Update translations for hi (update-outdated)
+16497 | 🌐 Update translations for es (update-outdated)
+16496 | 🌐 Update translations for ko (update-outdated)
+16495 | 🌐 Update translations for fr (update-outdated)
+16494 | 🌐 Update translations for uk (update-outdated)
+16493 | 🌐 Update translations for de (update-outdated)
+16492 | 🌐 Update translations for ru (update-outdated)
+16491 | 🌐 Update translations for pt (update-outdated)
+16490 | 🌐 Update translations for tr (update-outdated)
+16488 | ⬆ Bump pydantic-ai from 2.49.0 to 2.53.0
+16487 | ⬆ Bump pydantic-ai-slim from 2.49.0 to 2.53.0
+16485 | 🔖 Release version 0.143.1
+16484 | 🐛 Fix included route metadata in `iter_route_contexts()`
+16481 | 🐛 Fix regression when using `str` with `Form()`
+16480 | Docs: migrate sql_databases/tutorial001_an_py310.py from on_event to lifespan
+16479 | Fix trailing asterisk in FastAPI README
+16477 | 🔖 Release version 0.143.0
+16476 | 💥 Require opt-in for automatic OpenTelemetry exporter setup
+16471 | 🔖 Release version 0.142.4
+16470 | 🐛 Isolate FastAPI telemetry for excluded requests
+16469 | 🔖 Release version 0.142.3
+16468 | 🐛 Cache OpenTelemetry tracers to preserve warning deduplication
+16467 | 📝 Add a section on handling errors inside background tasks
+16465 | Support SkipJsonSchema in Query()
+16464 | ⬆ Bump werkzeug from 3.1.6 to 3.1.9
+16463 | 👷 Fix deprecated command in `bump-pre-commit-hooks` workflow
+16462 | test: cover 205 responses without a body
+16461 | 📝 Remove HTML title from newsletter to avoid the tooltip
+16459 | 📝 Embed the FastAPI and friends newsletter signup form
+16458 | ✨ Add support for bytearray in jsonable_encoder
+16457 | 🔧 Update sponsors: remove Render
+16456 | Fix awkward wording in FastAPI README
+16455 | ✅ Add unit tests for is_body_allowed_for_status_code
+16454 | Add AGENTS.md for AI collaboration
+16453 | 🔨 Use `gpt-6-astra` model for translations
+16452 | ⬆️ Bump ty to 0.0.84
+16450 | Allow custom JSON schema generators for OpenAPI
+16449 | 🌐 Update Russian LLM-prompt
+16447 | ⬆ Bump the python-packages group across 1 directory with 14 updates
+16446 | ⬆ Bump the python-packages group across 1 directory with 15 updates
+16445 | ⬆ Bump urllib3 from 2.7.0 to 2.8.0
+16444 | ⬆ Bump gitpython from 3.1.60 to 3.1.62
+16443 | 👥 Update FastAPI GitHub topic repositories
+16442 | ⬆ Bump pre-commit hooks
+16441 | 🌐 Add Turkish translation for `docs/tr/docs/advanced/opentelemetry.md`
+16440 | ⬆ Bump starlette from 1.6.0 to 1.7.0
+16439 | ⬆ Bump the python-packages group with 16 updates
+16438 | ⬆ Bump the github-actions group with 3 updates
+16437 | 👥 Update FastAPI People - Sponsors
+16436 | 🌐 Update translations for fr (add-missing)
+16435 | 🌐 Update translations for hi (add-missing)
+16434 | 🌐 Update translations for tr (add-missing)
+16433 | 🌐 Update translations for zh (add-missing)
+16432 | 🌐 Update translations for zh-hant (add-missing)
+16431 | 🌐 Update translations for pt (add-missing)
+16430 | 🌐 Update translations for de (add-missing)
+16429 | 🌐 Update translations for uk (add-missing)
+16428 | 🌐 Update translations for ja (add-missing)
+16427 | 🌐 Update translations for ru (add-missing)
+16426 | 🌐 Update translations for es (add-missing)
+16425 | 🌐 Update translations for ko (add-missing)
+16424 | 🐛 Fix stale Content-Length in 205 Reset Content responses
+16423 | ⬆ Bump pyjwt from 2.13.0 to 2.15.0
+16421 | 📝 Add Markdownizer to the External Links docs
+16420 | 📝 Update skill, use Asyncer for blocking code in threads
+16419 | 🔖 Release version 0.142.2
+16418 | 🐛 Allow startup when automatic OpenTelemetry configuration fails
+16415 | 🔖 Release version 0.142.1
+16414 | 🐛 Fix repeated endpoint wrapping in included routers
+16412 | 🐛 Ensure SSE endpoint generators and checkpoint streams are closed on client disconnect
+16411 | 🔖 Release version 0.142.0
+16410 | 🐛 Fix 500 instead of 422 when validation errors contain non-finite floats
+16409 | 🐛 Encode non-finite floats in validation error responses
+16408 | ✅ Fix frontend test timeout with Starlette Git
+16407 | 📝 Fix docs issues reported in pinned discussion
+16406 | 🔧 Update sponsors: remove Permit.io
+16403 | ✨ Add native OpenTelemetry support
+16402 | 📝 Explain Pydantic's regex engine in validation docs
+16401 | 📝 Clarify cookie behavior in the API docs UI
+16400 | Use an explicit response_model as the item type on streaming endpoints
+16394 | 🐛 Prevent stale endpoint context cache entries
+16393 | 👷 Fix coverage badge: keep Smokeshow HTML under size limit and fail on upload errors
+16392 | fix: prevent stale endpoint context cache entries
+16391 | fix: prevent stale endpoint context cache entries
+16389 | 🐛 Allow empty path in nested router included without prefix
+16388 | 🐛 Compare python-multipart versions numerically
+16387 | 🐛 Fix endpoint context shared and mutated across requests
+16386 | 🐛 Fix stale Content-Length header for 205 Reset Content responses
+16385 | fix: serialize WebSocket validation errors to JSON string in close reason
+16384 | 🐛 Fix explicit response_model ignored on streaming generator endpoints
+16383 | docs: fix minor typo in index.md
+16381 | Fix double space in get_swagger_ui_html docstring
+16380 | Unwrap Annotated layers in get_stream_item_type for streaming return annotations
+16377 | docs: fix typos converter and with title
+16375 | ⬆ Bump anyio from 4.12.1 to 4.14.2
+16374 | ⚡️ Avoid importing pydantic.v1 in Pydantic v2-only apps
+16373 | docs: fix punctuation and phrasing in tutorial index
+16372 | Improve openapi tags typing
+16371 | 📝 Add testing reference to the Agent Library Skill
+16370 | 📝 Add warning for duplicate OpenAPI path converters and tests
+16368 | ✅ Fix order-dependent tests in test_dependency_contextmanager.py
+16367 | Fix custom_encoder ignored for fields in BaseModel in jsonable_encoder
+16365 | Fix: Preserve injected BackgroundTasks when returning custom Response with background tasks
+16364 | fix: preserve injected background tasks with custom responses
+16363 | Escape docs UI HTML fields
+16358 | Migrate `httpx` to `httpx2`
+16357 | Fix AttributeError when sending empty form value for sequence of bytes (fixes #9364)
+16354 | 📝 Clarify comment about SSE event terminator
+16351 | fix(dependencies): preserve Query metadata for complex fields in BaseModel dependencies
+16350 | Fix jsonable_encoder raising an unclear UnicodeDecodeError for non-UTF-8 bytes
+16349 | add X-Trust middleware example to advanced docs
+16348 | 🐛 Support Annotated in stream return annotations for JSONL and SSE
+16347 | add X-Trust human presence middleware example
+16342 | Avoid rebuilding unchanged dependencies when overrides are configured
+16341 | docs(pt): translate contributing.md
+16336 | fix: defensively filter empty query parameter keys to prevent downstr…
+16335 | Fix: unwrap Annotated before stream origin detection
+16330 | fix: fix security issue in tutorial004_an_py310.py
+16329 | Fix stale effective-routes cache on direct APIRouter.routes mutation
+16328 | 🌐 Improve Hindi translation for docs/hi/tutorial/first-steps.md
+16327 | ✨ Add `ASGIMiddleware`, a base class to create middleware without the overhead of `BaseHTTPMiddleware`
+16326 | fix(routing): invalidate routes version on direct APIRouter.routes mutations
+16307 | Cover OAuth2AuthorizationCodeBearer optional path and drop stale nocover pragma
+16306 | fix: invalidate included router cache on direct APIRouter.routes mutation (#16301)
+16305 | Fix APIRouter.routes direct mutation cache invalidation
+16304 | 🌐 Translate docs to Hindi: contributing, translations, and external-links
+16302 | docs: update resource directory
+16300 | Fix WebSocket validation error close reason to be a JSON string
+16299 | docs: add contribution guide for fastapi/fastapi
+16296 | test: introduce lint violation for CodeGuardian testing
+16294 | 🐛 Fix optional Json[list[T]] parameters treated as repeated values
+16293 | Add TypeAliasType sequence compatibility fix and regression test
+16291 | 👥 Update FastAPI GitHub topic repositories
+16290 | ⬆ Bump pre-commit hooks
+16289 | ⬆ Bump starlette from 1.3.1 to 1.6.0
+16288 | ⬆ Bump annotated-doc from 0.0.4 to 0.0.5
+16287 | ⬆ Bump fastar from 0.11.0 to 0.12.0
+16286 | ⬆ Bump typing-inspection from 0.4.2 to 0.4.4
+16285 | ⬆ Bump the python-packages group across 1 directory with 15 updates
+16284 | ⬆ Bump the github-actions group with 5 updates
+16283 | 🐛 Support PEP 695 TypeAliasType in Query, Form, Sequence parameters, and OpenAPI extraction
+16282 | 👥 Update FastAPI People - Sponsors
+16281 | 🌐 Add Chinese translation for contributing.md and newsletter.md
+16280 | Fix SSE intro example to align with tutorial's Item model
+16279 | Fix/16034 freeze time route field build
+16278 |  🌐 Improve translation consistency in docs/pt/docs/advanced/behind-a-proxy.md
+16277 | 🌐 Improve translation consistency in docs/pt/docs/advanced/additional-responses.md
+16276 | 🌐 Improve translation consistency in ‎docs/pt/docs/virtual-environments.md -  #16276
+16275 | Fix route field generation with frozen time
+16274 | Fix/16034 freeze time route field build
+16273 | 🐛 Fix OpenAPI response body schema check for response classes with default status code
+16272 | docs: fix type annotation mismatch in sub-dependencies tutorial example
+16271 | Fix route field generation with frozen time
+16269 | Re-raise ClientDisconnect during request body reading instead of converting to HTTP 400
+16268 | fix(docs): strip HTML tags from termynal copy content
+16267 | 🧪 Bump `re-actors/alls-green` to v1.3.0
+16266 | 📝 Fix broken OpenAPI spec anchor link in `path-operation-advanced-configuration.md`
+16265 | 🐛 Fix `format_sse_event` dropping the event terminator when no field is set
+16264 | fix: preserve model_fields_set for Form models
+16263 | fix: add format: binary to bytes schema for OAS 3.0 compatibility
+16262 | fix: strip path converter suffix in get_path_param_names
+16261 | ⬆️ Bump Typer min version to `0.26.1`
+16260 | docs: clarify websocket await wording
+16258 | fix: set X-Accel-Buffering: no on JSONL streaming responses
+16257 | fix: compare multipart version numerically in ensure_multipart_is_installed
+16255 | fix: Escape docs UI template values
+16252 | ⬆️ Bump Typer min version to 0.26.1
+16251 | Fix response_model_* serialization flags ignored when response_field or stream_item_field is None
+16250 | Add T1 sandbox slice + verification evidence
+16249 | ⬆️ Bump `setup-uv` action to `10.0.1`
+16248 | Codefix@c3f316b7e/master
+16245 | 🐛 Fix WebSocket paths in route contexts
+16243 | [Bounty Hunter Bot] Add bytes_encoding parameter to jsonable_encoder for base64/hex output
+16242 | 📝 Fix variable name discrepancy in Query Parameters tutorial 015
+16241 | Fix: Add missing docstring in utils.py
+16238 | 📝 Add docs and tutorial for Kubernetes probes (liveness, readiness, s…
+16236 | Inherit Starlette router dispatch
+16235 | refactor(encoders): include PurePath in ENCODERS_BY_TYPE mapping
+16234 | 🌐 Add Indonesian translation for `docs/id/docs/tutorial/response-status-code.md`
+16233 | 🌐 Add Indonesian translation for `docs/id/docs/tutorial/query-params.md`
+16232 | fix: make _fallback_file_exists async to avoid blocking event loop with sync I/O
+16231 | docs: rename read_items to update_item in extra data types example 
+16230 | Add tests for WebSocket and Security dependency behavior
+16229 | added people script
+16228 | 🐛 Infer body params for custom classes with object-shaped Pydantic schemas
+16227 | Add event_handlers module
+16225 | tests: add test_fastapi_cli_installed to verify CLI invocation when available
+16224 | 👷 Update translation PR branches with PR Push
+16223 | 🐛 Fix TypeAliasType list query params only keeping the last value
+16217 | 🔧 Fix timeout parsing error in `pyproject.toml`
+16216 | ⏪️ Restore `commit_in_place` input in `translate.yml`
+16212 | 🌐 Update translations for hi (update-outdated)
+16211 | 🌐 Update translations for zh-hant (update-outdated)
+16209 | 🌐 Update translations for de (update-outdated)
+16210 | 🌐 Update translations for ru (update-outdated)
+16208 | 🌐 Update translations for uk (update-outdated)
+16207 | 🌐 Update translations for tr (update-outdated)
+16206 | 🌐 Update translations for ja (update-outdated)
+16205 | 🌐 Update translations for fr (update-outdated)
+16204 | 🌐 Update translations for zh (update-outdated)
+16203 | 🌐 Update translations for es (update-outdated)
+16202 | 🌐 Update translations for pt (update-outdated)
+16201 | 🌐 Update translations for ko (update-outdated)
+16199 | Restore APIRoute.tags type annotation for type checkers (fix #15764)
+16198 | Support dotted client-side paths in app.frontend index.html fallback (fix #16010)
+16196 | 📱 Improve mobile responsiveness of conference rail
+16195 | 🔥 Remove unused image
+16193 | ♻️ Remove conf section and add event banner
+16192 | 🐛 Fix `response_class=EventSourceResponse` sending an empty body for non-generator endpoints
+16191 | 测试 Update README.md
+16189 | fix: escape double quotes in HTTPBasic realm to prevent malformed WWW…
+16185 | 👷 Migrate automatic labels to Latest Changes
+16181 | fix: 修正 Zizmor 工作流默认分支
+16180 | 👷 Remove legacy label check
+16179 | Add return type annotation to redirect_pydantic
+16178 | 👷 Fix branch name in `zizmor.yml` workflow (`main` -> `master`)
+16176 | 🐛 Fix scope['route'].path/.path_format to include include_router() prefixes
+16175 | 👥 Update FastAPI People - Sponsors
+16174 | 🐛 Fix Sponsors Git authentication
+16173 | 👥 Update FastAPI GitHub topic repositories
+16172 | 🔐 Use PR Submit for automated updates
+16171 | 🌐 Update translations for ko (update-outdated)
+16170 | ⬆️ Raise pytest-xdist minimum
+16168 | 🔐 Use PR Submit for translations
+16167 | 🔐 Use PR Submit for pull requests
+16166 | 👷 Use GitHub CLI for Git authentication
+16164 | 👷 Use PR Push commit identity
+16163 | 🧪 Test PR Push
+16162 | ⬆ Bump pymdown-extensions from 11.0 to 11.0.1
+16161 | 🔒 Replace pre-commit PAT with PR Push
+16159 | ⚡️ Skip included routers whose prefix cannot match the request path
+16157 | ⬆ Bump gitpython from 3.1.57 to 3.1.58
+16156 | 👷 Disable saving Zensical's `.cache` in `build-docs.yml`
+16154 | Update include syntax for docs/en/docs/advanced/templates.md
+16152 | 👷 Optimize cache usage in workflows
+16150 | Update README to remove FastAPI description
+16149 | Update README to streamline FastAPI description
+16148 | 🔥 Remove the old Latest Changes workflow
+16147 | 🐛 Fix response_model_include/exclude ignored for ServerSentEvent data
+16145 | 🐛 Fix exclude_unset/exclude_defaults/exclude_none not propagated to ServerSentEvent data
+16144 | 🐛 Fix field aliases ignored for `ServerSentEvent` data in SSE streams
+16143 | 🐛 Fix field aliases ignored for `ServerSentEvent` data in SSE streams
+16142 | ⬆ Bump cryptography from 48.0.1 to 50.0.0
+16141 | ⬆ Bump gitpython from 3.1.54 to 3.1.57
+16136 | fix: remove dead 'is not None' check for getsourcelines()
+16135 | fix: use proper tuple-based version comparison instead of string comparison
+16134 | fix: prevent UnboundLocalError for status_code in OpenAPI generation
+16133 | fix: close broken markdown links in Query() docstrings
+16132 | 🐛 Use buttons for Termynal controls
+16130 | docs: add async lifespan testing example
+16128 | 🐛 Fix header parameter case-sensitivity for Pydantic models with uppercase aliases
+16123 | Add test coverage for app-level `default_response_class + dump_json` fast path interaction
+16122 | 👥 Update FastAPI GitHub topic repositories
+16121 | ⬆ Bump the python-packages group with 12 updates
+16120 | ⬆ Bump the github-actions group with 6 updates
+16119 | 👥 Update FastAPI People - Sponsors
+16118 | Replace user-facing assert with FastAPIError exceptions
+16111 | 🐛 Fix PEP 695 sequence aliases in form models
+16108 | ⚡️ Optimize parameterless dependency resolution
+16106 | 🔖 Release version 0.141.1
+16105 | 🐛 Fix support for background tasks and headers from dependencies in `app.frontend()`
+16104 | 📝 Document `FASTAPI_ENV` in FastAPI CLI guide
+16103 | 🔖 Release version 0.141.0
+16102 | ✨ Add `app.frontend(check_dir="auto")`, to make local development more convenient with `fastapi dev`
+16098 | fix: add skip marker for fastapi-cli subprocess test when CLI is not installed
+16097 | tests: add utils tests + CI
+16096 | 🔖 Release version 0.140.13
+16095 | 🔖 Release version 0.140.12
+16094 | 🔖 Release version 0.140.11
+16093 | 🔖 Release version 0.140.10
+16092 | 🐛 Accept any base test failure as regression
+16091 | 🐛 Preserve pytest exit code in regression check
+16090 | ✅ Test PR regressions against base code
+16089 | 🔖 Release version 0.140.9
+16088 | 🔖 Release version 0.140.8
+16087 | ♻️ Replace list with a set for visited cache
+16086 | ♻️ Drop circular references to dependency_cache values
+16084 | feat(middleware): add Request Body Size Limit middleware (413 Payload Too Large)
+16083 | ⚡️ Optimize dependency graph flattening
+16082 | test(security): add test coverage for OAuth2AuthorizationCodeBearer with auto_error=False
+16081 | fix(sse): preserve empty data strings and trailing newlines in format_sse_event
+16080 | fix(encoders): use errors='replace' when decoding bytes in jsonable_encoder
+16078 | 🔖 Release version 0.140.7
+16077 | ⬆️ Upgrade latest-changes to 0.7.1
+16076 | ⚡️ Avoid flattening dependencies for OpenAPI
+16075 | 👷 Add OpenAPI dependency benchmarks
+16074 | 🔖 Release version 0.140.6
+16073 | ⚡️ Avoid flattening dependencies for request parameters, mainly for OpenAPI
+16072 | 🔖 Release version 0.140.5
+16071 | ⚡️ Avoid flattening dependencies for body fields
+16070 | 🔖 Release version 0.140.4
+16069 | ⚡️ Skip unused dependency repeat bookkeeping
+16068 | 🔖 Release version 0.140.3
+16067 | ⚡️ Avoid repeated dependency flattening in OpenAPI
+16066 | 🔖 Release version 0.140.2
+16065 | ⚡️ Stop retaining flat dependency trees
+16064 | 👷 Add new memory benchmark
+16063 | 🔖 Release version 0.140.1
+16062 | ♻️ Update the lru_cache limit for dependencies to account for large apps
+16060 | Add security tip about rate limiting and brute-force protection to security-first-steps
+16058 | 📝 Update ReDoc URLs from Rebilly/ReDoc to Redocly/redoc
+16055 | Fix SSE data payload dropping trailing newlines
+16050 | 🔖 Release version 0.140.0
+16049 | ⚡️ Reduce memory usage in dependencies
+16048 | ⬆ Bump pymdown-extensions from 10.21.3 to 11.0
+16047 | ⬆ Bump gitpython from 3.1.50 to 3.1.54
+16046 | 👷 Add CI memory benchmark
+16045 | ⬆ Bump pyasn1 from 0.6.3 to 0.6.4
+16044 | Fix invalid Markdown links in Query docstrings
+16043 | 🐛 Fix `exclude_defaults` not propagated to dict keys and values in `jsonable_encoder`
+16042 | ⬆ Bump gitpython from 3.1.50 to 3.1.52
+16041 | 📝 Add Library Skills documentation
+16040 | 🐛 Fix response_model_* params ignored for non-generator Iterable endpoints
+16039 | 🐛 Fix handling sequences with nested Annotated types
+16038 | 🐛 Fix implicit path params with Starlette URL converters not recognized
+16036 | docs: Fix phrasing 'To do it we use' -> 'To do this we use' in SQL da…
+16032 | 📝 Update docs to use uv projects by default
+16030 | Fix Pydantic Header model field alias resolution & transport header validation
+16027 | 👥 Update FastAPI People - Sponsors
+16026 | 📝 Add Chinese terminology for HTTP headers
+16025 | Fix UnboundLocalError in OpenAPI generation for custom response classes
+16018 | ⬆ Bump mcp from 1.26.0 to 1.28.1
+15993 | fix: use None sentinel instead of mutable OAuthFlowsModel() default in OAuth2.__init__
+15967 | 📝 Fix links in docs
+15965 | perf: optimize jsonable_encoder by skipping redundant recursive calls…
+15963 | feat: implement route caching for static paths in APIRouter to improv…
+15953 | 📝 Document custom headers for JSONL and SSE streams
+15951 | ✨ Add RFC 9457 Problem Details for HTTP APIs (opt-in via problem_details=True)
+15937 | 🐛 Fix `status_code` being ignored for SSE and JSONL streaming endpoints
+15930 | 📝 Add API reference page for fastapi.sse
+15911 | docs: add guide for Kubernetes liveness and readiness probes
+15867 | Validate event and id fields in format_sse_event
+15859 | ✅ Add tests for `OAuth2AuthorizationCodeBearer` with `auto_error=False`
+15813 | 🐛 Set `X-Accel-Buffering: no` on JSONL streaming responses
+15708 | 🐛 Fix response model serialization options for SSE event data
+15696 | 📝 Clarify `async` technical details in `UploadFile` documentation
+15646 |  Preserve `null` values in user-provided OpenAPI `example`/`examples`
+15641 | Fix jsonable_encoder crash on invalid UTF‑8 bytes
+15617 | ⚡️ Use `TypeAdapter.validate_json` instead of `json.loads`
+15613 | 📝 Fix `format_sse_event` docstring rendering of `\n\n` terminator
+15592 | 📝 Add a note that Python 3.13+ venv creates `.gitignore` by default
+15591 | ✏️ Use `Annotated` in inline example in `docs/en/docs/tutorial/body-multiple-params.md`
+15590 | Use Annotated in Body - Multiple Params example
+15515 | 🐛 Fix line splitting in `format_sse_event` to comply with SSE spec
+15493 | fix: replace mutable default arg and add encoding to open() calls
+15476 | ⚡ Skip `set(obj.keys())` allocation in `jsonable_encoder` when `include`/`exclude` are not set
+15447 | feat: add production‑ready routing patterns (CBV/CBR) with resource lifecycle
+15445 | fix(routing): preserve SSE stream_item_type through include_router
+15432 | 📝 Update ReDoc GitHub URLs from `Rebilly/ReDoc` to `Redocly/redoc`
+15424 | Discard default lifespans before merging
+15411 | fix(deps): resolve Annotated forward refs with __future__ annotations
+15388 | 🐛 fix deadlocks in depends by using a separate CapacityLimiter for teardown
+15336 | Reduce memory usage by `Dependant` by ~50%
+15329 | Fix `PydanticUserError` when a generic `BaseModel` with `Json[T]` field is specialized with `SerializeAsAny[SomeModel]`
+15307 | Raise clear NameError at route registration for unresolvable forward-reference annotations
+15269 | Fix BaseModel parameter defaults to preserve omitted fields
+15217 | docs: warn about BackgroundTasks + Response background interaction
+15115 | Fix get_model_fields crash when field annotation is Annotated[BaseModel, ...]
+15114 | Fix duplicate operationId when route has multiple HTTP methods
+15097 | feat: add dependency_scope="lifespan" for application-lifetime depend…
+15093 | 🐛 Fix `response_model_*` params ignored for non-generator endpoints with `Iterable[..]` return type
+15077 | 🐛 Fix stream item type lost when using `include_router()`
+15069 | 🦖 Fix multiple upload file schema to be compatible with OAS 3.0 to make it work in Swagger UI
+15040 | Document Response subclasses declared in return annotations in OpenAPI
+15027 | Fix Form model fields_set for omitted defaults
+14952 | Add regression test for Annotated + ForwardRef OpenAPI ( #13056 )
+14945 | docs: update pytest output example in Testing page
+14939 | 📝 Update "Union or anyOf" section in `docs/en/docs/tutorial/extra-models.md`
+14932 | 🎨 Upgrade typing syntax for Python 3.10
+14928 | Fix _endpoint_context_cache using id() which risks stale entries afte…
+14883 | 🐛 Fix implicit path params with converters
+14874 | 🐛 Fix handling sequences with nested Annotated types
+14865 | 🔥 Remove unnecessary `is_async_callable` check in `request_response`
+14863 | ✨ Support Starlette 0.52.0+ generic `Request`
+14829 | ✅ Add tests for parameter defaults, nullability, and browser form behavior
+14655 | Add support for Sentinel values
+14574 | Fix: Preserve model_fields_set for Form models (issue #13399)
+14561 | Security dependencies compatibility with websockets
+14490 | 🐛 Fix openapi for response model with nested computed field
+14441 | ⚡️Improve caching of callable inspection result
+14407 | 🗑️ Deprecate `scopes` parameter in `Security` in favor of `oauth_scopes`
+14400 | 🐛 Fix status code when malformed JSON
+14386 | Fix: Merge background tasks from dependency and custom response
+14327 | 📝 Add file upload validation and saving examples
+14322 | 📝 Clarify misleading "Required, can be `None`" section in `query-params-str-validations.md`
+14283 | 🐛 Don't pre-fill form parameters with default values in `_get_multidict_value`
+14238 | 📝 Update the part of "Behind a proxy" section related to `root_path`
+13758 | ✨ Fix `APIKeyQuery` for WebSocket endpoints
+13605 | 🐛 Ensure handlers receive `fastapi.UploadFile` instances, not Starlette's
+13464 | 🐛 Don't prefill default values on form input
+13264 | ✨ Raise error with clear error message when generator didn't yield anything
+12944 | ✨ Allow to have multiple Query parameter models
+12529 | ✨ Add `lifespan` dependency scope
+12481 | ✨ Support for mixed and multiple Pydantic models for parameters using Query, Cookie and Header
+12406 | 🐛 Fix duplicate special dependency handling
+12066 | 🐛 Fix deadlock that can occur when closing dependencies during response model validation
+11323 | ⚡️ Skip doing any work when sub dependant is already cached
+11232 | ✨ Allow superimposing an additional response's media type in openapi schema
+10898 | ✨ Add Service() annotation
+10742 | 📝 Add tips on relative url_for in templates docs
+10647 | fix: respect call localns at get_typed_signature
+10278 | 📝 Add OIDC - JWT Access Token validation tutorial
+10147 | ✨ Add WebSocket support to security dependencies
+9383 | 🐛 Fix handling of empty value for `byte` file list parameter
+5718 | ♻️ Refactor `jsonable_encoder` to optimize subclass encoder resolution using MRO
+1 | Add tests for path endpoints
+
+===== q35: What role do automated bots play in this repository's activity?
+-- draft reference: Bots account for a large share of activity: latest-changes[bot] authored the most commits (141, release-notes updates), pr-submit[bot] made 87 commits and opened 87 PRs for releases and automated updates, github-actions[bot] made 79 commits (mostly translations), and dependabot made 30 commits and opened 36 PRs for dependency updates (25 merged). Bots also dominate PR comments (codspeed on 363 PRs, github-actions on 299) and copilot-pull-request-reviewer submitted 17 reviews.
+-- rows:
+sjifkcnfkckfjnf-bot | None | None | None
+latest-changes[bot] | 141 | 0 | 0
+pr-submit[bot] | 87 | 0 | 0
+github-actions[bot] | 79 | 0 | 0
+dependabot[bot] | 30 | 0 | 0
+dependabot | 0 | 36 | 25
+LaRoyBot | 0 | 1 | 0
+
+===== q36: What kind of feedback do reviewers typically give on pull requests?
+-- draft reference: Maintainer reviews are mostly short approvals thanking the author, sometimes after the maintainer simplified the code or tests and noting which release will include the change. Substantive reviews point out missing edge cases (e.g. aliased fields, other sequence types), correctness problems in caching or double-counting, ask for test coverage, or report having verified the change locally. Many reviews are automated Copilot overviews (recommending approval, or failing due to a quota limit), and requested changes are rare (6 PRs).
+-- rows:
+APPROVED | Main
+APPROVED | Ideally this should be implemented on Starlette's side (parameter to configure the class to use instead `UploadFile`), but Kludex doesn't want to add such FastAPI-specific handling into Starlette.  --
+APPROVED | Thank you for working on this! 🙌  I simplified and updated the tests to reflect what I think should be the expected behavior, and added a note to the description explaining the decisions.  I'll follow
+APPROVED | Thank you! 🚀   Sorry for the long delay to come back to this. It will be available in FastAPI 0.144.0, released in the next few hours.  I tweaked a couple of things and added a few tests.
+APPROVED | Thanks @Viicos! 🙌   Sorry for the very long delay coming back to this.  @YuriiMotov I agree that it would probably be more correct to error with a 422, nevertheless it seems the current behavior for a
+COMMENTED | Pulled this branch locally and verified with pytest tests/test_jsonable_encoder.py and ruff check. The three new tests pass cleanly on Python 3.11 (Windows) and the ValueError message gives clear, act
+APPROVED | Thank you! 🙌
+COMMENTED | <!-- ccr-overview-v2 -->  ## Copilot review overview  ### 🟢 Approval recommended  Documentation changes are complete with no unresolved review comments.  **Review effort:** Lite   **Findings:** None  
+COMMENTED | <!-- ccr-overview-v2 -->  ## Copilot review overview  ### 🟢 Approval recommended  No unresolved review issues were identified.  **Review effort:** Lite   **Findings:** None  <details> <summary><strong
+COMMENTED | The `.copy()` fixes the shared mutation, but the cache key `id(func)` (`fastapi/routing.py:275-298`, `_endpoint_context_cache: dict[int, EndpointContext]`) is still unsafe: the dict holds only `ctx`, 
+COMMENTED | The `test-redistribute-alls-green` failure appears to be a downstream failure of `test-redistribute`.  The `test-redistribute` job is failing during test collection because Starlette's `TestClient` ac
+COMMENTED | <!-- ccr-overview-v2 -->  ## Copilot review overview  ### 🟢 Approval recommended  No unresolved blocking issues were identified.  **Review effort:** Lite   **Findings:** None  <details> <summary><stro
+COMMENTED | Duplicate follow-up review submitted in error.
+APPROVED | Duplicate follow-up review submitted in error.
+APPROVED | Duplicate follow-up review submitted in error.
+COMMENTED | This still seems to miss aliased model fields. Pydantic can use the field alias as the generated signature parameter name, while `get_type_hints()` is keyed by the Python field name, so `model_annotat
+COMMENTED | Thanks for the PR. Looks focused from a first pass — please confirm tests cover the new path.
+COMMENTED | Thanks for the PR. Looks focused from a first pass — please confirm tests cover the new path.
+COMMENTED | Thanks for the PR. Looks focused from a first pass — please confirm tests cover the new path.
+COMMENTED | Thanks for the PR. Looks focused from a first pass — please confirm tests cover the new path.
+COMMENTED | Thanks for the PR. Looks focused from a first pass — please confirm tests cover the new path.
+COMMENTED | ## Review  Correct SSE terminator handling. Joining empty field lines with `"\n".join([])` produced `""`, so the previous "append two empty lines" approach collapsed and dropped the blank-line event t
+APPROVED | ## Review  Correct SSE terminator handling. Joining empty field lines with `"\n".join([])` produced `""`, so the previous "append two empty lines" approach collapsed and dropped the blank-line event t
+COMMENTED | I have taken a look at the empty event scenario on master and have found that format_sse_event() is currently returning only b”\n” instead of the expected b”\n\n”. This change should fix that behaviou
+COMMENTED | ### 🟡 Changes recommended  The new `_RoutesList` notifications can cause `_routes_version` to be incremented twice for a single internal route addition (append + explicit `_mark_routes_changed()`), le
+CHANGES_REQUESTED | The production change looks correct: the OpenAPI response entry is keyed by the locally resolved effective `status_code`, so the body-eligibility check should use that same value rather than `route.st
+COMMENTED | ## Pull request overview  This PR improves FastAPI’s runtime handling of PEP 695 `TypeAliasType` annotations by unwrapping aliases before performing “sequence/complex” annotation checks, and adds a re
+COMMENTED | Copilot was unable to review this pull request because the user who requested the review has reached their quota limit.
+COMMENTED | Copilot was unable to review this pull request because the user who requested the review has reached their quota limit.
+APPROVED | Verified locally on the PR branch (Python 3.13, editable install of the branch):  **Behavioral parity probe** (branch vs release 0.141.1) — four contracts, identical results:  | case | branch | releas
+COMMENTED | ## Pull request overview  Adds an Indonesian (Bahasa Indonesia) translation of the FastAPI tutorial page covering how to set and document HTTP response status codes, including the same code snippet in
+COMMENTED | ## Pull request overview  Adds an Indonesian translation of the FastAPI “Query Parameters” tutorial page under `docs/id/`, aligning the Indonesian docs tree with other language translations.  **Change
+COMMENTED | Nice focused regression test for repeated query parameters through a PEP 695-style alias. One coordination point: PR #16111 independently adds the same `is_typealiastype` import and recursive unwrappi
+COMMENTED | Thanks for the focused fix. The new test verifies repeated values for an aliased `list[str]`. Could we also add a case for another supported sequence type, such as `tuple[str, ...]` or `Sequence[str]`
+COMMENTED | Copilot was unable to review this pull request because the user who requested the review has reached their quota limit.
+APPROVED | Thank you! Sorry I missed this when refactoring. 😅 
+APPROVED | Nice, thank you! 🙌 
+APPROVED | Thank you! 🙌 
+APPROVED | Thank you! 🙌 
+COMMENTED | ## Pull request overview  This PR refines GitHub Actions caching behavior after upgrading `astral-sh/setup-uv` to v9.0.0, aiming to avoid cache races/inefficiencies by separating cache keys per depend
+
+===== q37: How do maintainers typically respond to issues?
+-- draft reference: Maintainers (mainly tiangolo, YuriiMotov and svlandeg) typically reply by linking the fixing pull request and the release that contains it (e.g. 'should be fixed by #15765, available in FastAPI 0.137.1'), or by asking reporters to follow the issue template and start with a GitHub Discussion. Several issues were closed with the note that they will be tracked internally to avoid automated AI-generated PRs, spam issues are told to stop, and a false-positive security advisory (OSV MAL-2026-4750) was investigated and withdrawn.
+-- rows:
+16417 | tiangolo | This should be fixed by https://github.com/fastapi/fastapi/pull/16418, available in FastAPI 0.142.2, just released. 🎉 
+16138 | YuriiMotov | Please, follow the issue template.  It's tracked in this discussion: https://github.com/fastapi/fastapi/discussions/15961
+16037 | YuriiMotov | @SijanMahmudAI, please follow the issue template. We ask people to start with discussion instead of opening Issues.  Would you like to open PR to fix this?  PS: as far as I understand it, type checker
+16010 | tiangolo | This should be solved by https://github.com/fastapi/fastapi/pull/16011  Released in FastAPI 0.139.1 🎉 
+15845 | svlandeg | @chmelikadam20-gif please stop using this repo as a sandbox!
+608 | YuriiMotov | > > The new docs are here: https://fastapi.tiangolo.com/advanced/extending-openapi/#self-hosting-javascript-and-css-for-docs >  > The link is broken, is it no longer valid?  Moved to: https://fastapi.
+15764 | tiangolo | This should be fixed in https://github.com/fastapi/fastapi/pull/15765 , available in FastAPI 0.137.1, just released. 🚀 
+15762 | tiangolo | This should be fixed in https://github.com/fastapi/fastapi/pull/15763 , available in FastAPI 0.137.1, just released. 🚀 
+15612 | YuriiMotov | It has been withdrawn: https://osv.dev/vulnerability/MAL-2026-4750
+15612 | svlandeg | Note that it's being withdrawn: https://github.com/ossf/malicious-packages/pull/1276
+15612 | YuriiMotov | Related: https://github.com/fastapi/fastapi/discussions/15611
+15612 | tiangolo | I see they reported it here: https://github.com/ossf/malicious-packages/issues/1274, I'm continuing the conversation there.
+15612 | tiangolo | And just to be clear, this is a false positive.  So weird they would report something, get a CVE, publish it, and not even attempt to contact us... and it's not even a legit issue. 🤦 
+15612 | Kludex | How does OSV works? If I got this right, Amazon reported this, and someone approved?
+15401 | tiangolo | We'll continue tracking this internally, I'll close this one to prevent more automated AI generated PRs that only add to our overhead. ☕   https://fastapi.tiangolo.com/contributing/#automated-code-and
+13175 | tiangolo | We'll continue tracking this internally, I'll close this one to prevent more automated AI generated PRs that only add to our overhead. ☕   https://fastapi.tiangolo.com/contributing/#automated-code-and
+13056 | tiangolo | We'll continue tracking this internally, I'll close this one to prevent more automated AI generated PRs that only add to our overhead. ☕   https://fastapi.tiangolo.com/contributing/#automated-code-and
+12419 | tiangolo | We'll continue tracking this internally, I'll close this one to prevent more automated AI generated PRs that only add to our overhead. ☕   https://fastapi.tiangolo.com/contributing/#automated-code-and
+11215 | tiangolo | We'll continue tracking this internally, I'll close this one to prevent more automated AI generated PRs that only add to our overhead. ☕   https://fastapi.tiangolo.com/contributing/#automated-code-and
+10180 | tiangolo | We'll continue tracking this internally, I'll close this one to prevent more automated AI generated PRs that only add to our overhead. ☕   https://fastapi.tiangolo.com/contributing/#automated-code-and
+3317 | tiangolo | We'll continue tracking this internally, I'll close this one to prevent more automated AI generated PRs that only add to our overhead. ☕   https://fastapi.tiangolo.com/contributing/#automated-code-and
+2008 | tiangolo | I'm undecided about this and haven't explored it and the consequences. But we'll continue tracking this internally, I'll close this one to prevent more automated AI generated PRs that only add to our 
+1773 | tiangolo | We'll continue tracking this internally, I'll close this one to prevent more automated AI generated PRs that only add to our overhead. ☕   https://fastapi.tiangolo.com/contributing/#automated-code-and
+15503 | tiangolo | Hey there, these conversations should all start as discussions, let me move it over there and we can continue the conversation there.
+12419 | YuriiMotov | @AayushShah-904, please, start from reviewing existing PRs linked to the issue (including closed) to ensure you are not going to create duplicate
+15448 | YuriiMotov | Fixed by https://github.com/fastapi/fastapi/pull/15458
+15448 | YuriiMotov | Thanks for reporting this! I'll take a look at it
+15401 | YuriiMotov | > Hi, I’d like to work on this issue if it is still available.  As you can see there is a PR linked to the issue. You can review it
+12419 | YuriiMotov | @khuloud0, see https://github.com/fastapi/fastapi/pull/14322
+13399 | YuriiMotov | @xXMrNidaXx, looks like you are posting AI-generated comments just to promote your company. Please, stop it!
+12965 | YuriiMotov | > I’d like to take this issue. My plan: modify FastAPI’s OpenAPI generation so that custom HTTP methods (like QUERY) are exposed in the schema, without breaking existing verbs. Will submit PR once tes
+12965 | Kludex | <img width="954" height="261" alt="Image" src="https://github.com/user-attachments/assets/8ffb7c09-5f31-4a89-aacf-fc72c6ec7971" />
+11215 | YuriiMotov |  As for initial issue, I can't say for sure what the correct approach is.  Combining background tasks of temporary response with background task of actual response looks intuitive for me, but it might
+11215 | YuriiMotov | > There's nothing in FastAPI that stops you caching a frequently used Response in a variable: >  > ```py > RESPONSE = HTMLResponse('ok') > ... >  > @app.get("/api", response_class=HTMLResponse) > asyn
+13175 | YuriiMotov | There is also PR #4851 that aimed to solve this, but it was closed by Sebastian with the [comment](https://github.com/fastapi/fastapi/pull/4851#issuecomment-2294657832):  > Using multiple methods for 
+12965 | Kludex | We are blocked by OpenAPI here. When they support, we can support here.  I'll lock this issue to avoid my comment to become less visible. Please ping me in the discussions when OpenAPI supports it.
+13175 | Kludex | There's a PR already for it: https://github.com/fastapi/fastapi/pull/10694/
+13056 | Kludex | > [...] I think you'll get the same error if Potato was defined earlier.  No, the problem here is `Potato` after.  > What does the generated json look like? Do we get 'Annotated[Potato, Depends(ge
+12965 | Kludex | We should wait OpenAPI to support it.
+12965 | Kludex | I think https://github.com/OAI/OpenAPI-Specification/issues/1747 needs to happen before this issue.
+12965 | Kludex | `httptools` supports the query method. FastAPI can support it now.
+12419 | Kludex | This may be the same as https://github.com/fastapi/fastapi/issues/12245
+12419 | Kludex | The documentation is wrong.  This is the file that is testing that part of the documentation: https://github.com/fastapi/fastapi/blob/529155e72e196f82e0289f173a185e8ddb2888ce/tests/test_tutorial/tes
+2008 | tiangolo | @whysage thanks for the interest, I'll review it once I get there, I have many other things to review and do.  Please do not ping us as it adds additional overhead and work reviewing the pings, and 
+11215 | Kludex | I've created the issue because I think we can do better than just ignoring those background tasks. Maybe we can add them to the returned `Response` object?
+10180 | Kludex | Here we should either raise on `APIRouter.mount` or make it work.
+1773 | Kludex | Well... The PRs are not inactive... They were just not reviewed. 😅  But I improved my skills since I developed them, so I'll take another view.
+1773 | Kludex | > Hey. I was taking a look at open issues I could contribute to and I stumble with this one. >  > A way to implement this behavior without changing Fastapi or remembering to add the head decorators 
+1773 | Kludex | I've implemented the second approach. It needs a **refactor**, and I need to think if there's incompatibility with `route.Route` from Starlette.  I'll be waiting for @tiangolo's instructions before 
+1773 | Kludex | I'm on it.  EDIT: Implemented first approach, but I didn't like it that much. I'm going to implement another solution, which is slower at startup time but doesn't have the problems I stated on that 
+1773 | tiangolo | Thanks @matthewlloyd for the very clear argument and especially for the self-contained example, that helps a lot.  Indeed, here in the spec: https://tools.ietf.org/html/rfc7231#section-4.3.2 it says
+608 | tiangolo | Thanks for the help here everyone! :clap: :bow:   Thanks for reporting back and closing the issue :+1:   The new docs are here: https://fastapi.tiangolo.com/advanced/extending-openapi/#self-hostin
+617 | tiangolo | So, it seems, in the end, we'll get context managers for lifespan events from Starlette... :tada: 
+542 | tiangolo | Thanks for the conversation here everyone!  In a recent version, I added custom logic to log the warning only if the `EmailStr` is actually used, only if it receives a value: https://github.com/tian
+617 | tiangolo | Thanks @dmontagu for the help here!  About the events not working as you expected while debugging, that would be better in a Starlette issue. But it's possible that as you are using `--reload`, it c
+
+===== q38: What dependency or tooling updates were made recently?
+-- draft reference: Dependabot bumped many dependencies, e.g. starlette (1.3.1 to 1.6.0, then 1.7.0), cryptography (48.0.1 to 50.0.0), anyio, pyjwt, urllib3, certifi, werkzeug, typing-extensions, gitpython and pydantic-ai-slim, plus grouped python-packages and github-actions updates and pre-commit hook bumps. Tooling updates include raising the minimum Typer (0.26.1) and pytest-xdist versions, bumping the setup-uv action to 10.0.1, adding httpx2 as an optional dependency, upgrading latest-changes and issue-manager, and setting Dependabot to a monthly schedule.
+-- rows:
+97858ed7 | ⬆ Bump certifi from 2026.1.4 to 2026.10.19 (#16571)  Signed-off-by: dependabot[bot] <support@github.
+5bebde9c | ⬆️ Add httpx2 to optional dependencies (#16512)
+c79be629 | ⬆ Bump pydantic-ai-slim from 2.49.0 to 2.53.0 (#16487)  Signed-off-by: dependabot[bot] <support@gith
+873fac7e | ⬆ Bump werkzeug from 3.1.6 to 3.1.9 (#16464)  Signed-off-by: dependabot[bot] <support@github.com> Co
+4713a344 | 🔧 Update sponsors: remove Render (#16457)
+5eb71862 | ⬆ Bump the python-packages group across 1 directory with 14 updates (#16447)  Signed-off-by: dependa
+57c50dae | ⬆ Bump starlette from 1.6.0 to 1.7.0 (#16440)  Signed-off-by: dependabot[bot] <support@github.com> C
+6d1c9e53 | ⬆ Bump pyjwt from 2.13.0 to 2.15.0 (#16423)  Signed-off-by: dependabot[bot] <support@github.com> Co-
+f93c6efe | ⬆ Bump gitpython from 3.1.60 to 3.1.62 (#16444)  Signed-off-by: dependabot[bot] <support@github.com>
+d36f21b9 | ⬆ Bump pre-commit hooks (#16442)  Co-authored-by: pr-submit[bot] <pr-submit[bot]@users.noreply.githu
+5e47200d | ⬆ Bump urllib3 from 2.7.0 to 2.8.0 (#16445)  Signed-off-by: dependabot[bot] <support@github.com> Co-
+b3b47c6c | ⬆ Bump the github-actions group with 3 updates (#16438)  Signed-off-by: dependabot[bot] <support@git
+39c9a473 | 🔧 Update sponsors: remove Permit.io (#16406)
+d4efcba2 | ⬆ Bump anyio from 4.12.1 to 4.14.2 (#16375)  Signed-off-by: dependabot[bot] <support@github.com> Co-
+ad263df5 | ⬆ Bump the python-packages group across 1 directory with 15 updates (#16285)  Signed-off-by: dependa
+fcf472e9 | ⬆ Bump starlette from 1.3.1 to 1.6.0 (#16289)  Signed-off-by: dependabot[bot] <support@github.com> C
+45762fc4 | ⬆ Bump annotated-doc from 0.0.4 to 0.0.5 (#16288)  Signed-off-by: dependabot[bot] <support@github.co
+1459633d | ⬆ Bump typing-inspection from 0.4.2 to 0.4.4 (#16286)  Signed-off-by: dependabot[bot] <support@githu
+87ce65f0 | ⬆ Bump fastar from 0.11.0 to 0.12.0 (#16287)  Signed-off-by: dependabot[bot] <support@github.com> Co
+042c33c0 | ⬆ Bump the github-actions group with 5 updates (#16284)  Signed-off-by: dependabot[bot] <support@git
+1b973b63 | ⬆ Bump pre-commit hooks (#16290)  Co-authored-by: pr-submit[bot] <pr-submit[bot]@users.noreply.githu
+c5672180 | ⬆️ Bump Typer min version to 0.26.1 (#16252)
+60bd125b | ⬆️ Bump `setup-uv` action to `10.0.1` (#16249)
+b963df29 | ⬆ Bump pymdown-extensions from 11.0 to 11.0.1 (#16162)  Signed-off-by: dependabot[bot] <support@gith
+aa92203c | ⬆ Bump gitpython from 3.1.57 to 3.1.58 (#16157)  Signed-off-by: dependabot[bot] <support@github.com>
+b35a7c39 | ⬆️ Raise pytest-xdist minimum (#16170)
+84fc3860 | ⬆ Bump the python-packages group with 12 updates (#16121)  Signed-off-by: dependabot[bot] <support@g
+f375af66 | ⬆ Bump cryptography from 48.0.1 to 50.0.0 (#16142)  Signed-off-by: dependabot[bot] <support@github.c
+1546df20 | ⬆ Bump gitpython from 3.1.54 to 3.1.57 (#16141)  Signed-off-by: dependabot[bot] <support@github.com>
+0fc78559 | ⬆ Bump the github-actions group with 6 updates (#16120)  Signed-off-by: dependabot[bot] <support@git
+5e8b7f1c | ⬆ Bump gitpython from 3.1.50 to 3.1.54 (#16047)  Signed-off-by: dependabot[bot] <support@github.com>
+53363a6b | ⬆ Bump pymdown-extensions from 10.21.3 to 11.0 (#16048)  Signed-off-by: dependabot[bot] <support@git
+ba86fc13 | ⬆ Bump pyasn1 from 0.6.3 to 0.6.4 (#16045)  Signed-off-by: dependabot[bot] <support@github.com> Co-a
+24c2a9fd | ⬆️ Upgrade latest-changes to 0.7.1 (#16077)
+9405816f | ⬆ Bump the python-packages group across 1 directory with 6 updates (#15981)  Signed-off-by: dependab
+87bbab1b | ⬆ Bump typing-extensions from 4.15.0 to 4.16.0 (#15982)  Signed-off-by: dependabot[bot] <support@git
+2b0b417c | ⬆ Bump the github-actions group across 1 directory with 4 updates (#15983)  Signed-off-by: dependabo
+ef3f1ac9 | ⬆ Bump pre-commit hooks (#15985)  Co-authored-by: github-actions[bot] <github-actions[bot]@users.nor
+59e4a1c8 | 🔧 Set Dependabot schedule interval to "monthly" (#15874)
+1e60e329 | ⬆ Bump CodSpeedHQ/action from 4.17.6 to 4.18.1 in the github-actions group (#15950)  Signed-off-by: 
+74963395 | ⬆ Bump the python-packages group with 8 updates (#15952)  Signed-off-by: dependabot[bot] <support@gi
+4cafad58 | 🔧 Update sponsors: add TutorCruncher (#15947)
+28c6fa11 | 🔧 Update sponsors: remove RapidProxy (#15929)
+9c913b7b | ⬆️ Update issue-manager to 0.8.1 (#15928)
+a52b4b92 | ⬆️ Update latest-changes to 0.6.1 (#15926)
+
+===== q39: What changes were made to testing or continuous integration?
+-- draft reference: CI gained memory and OpenAPI dependency benchmarks, and PRs are now tested for regressions against the base code (with follow-up fixes to preserve the pytest exit code). Automation was migrated to the PR Submit / PR Push identities and GitHub CLI authentication, automatic labeling moved to Latest Changes (removing the legacy label check and translation notifications), and several workflows were fixed (zizmor branch name, bump-pre-commit-hooks, checkout targets, docs build cache). Tests were added for parameter defaults, nullability and browser form behavior, and a frontend test timeout was fixed.
+-- rows:
+8972a2d1 | 👷 Remove translation notifications and approval labeling (#16570)
+6a506999 | ✅ Add tests for parameter defaults, nullability, and browser form behavior (#14829)  Co-authored-by:
+e74b6e09 | 👷 Fix deprecated command in `bump-pre-commit-hooks` workflow (#16463)
+79d42b21 | ✅ Fix frontend test timeout with Starlette Git (#16408)
+24ecb120 | 👷 Update translation PR branches with PR Push (#16224)
+cdbb6605 | 👷 Migrate automatic labels to Latest Changes (#16185)
+613089ea | 👷 Fix branch name in `zizmor.yml` workflow (`main` -> `master`) (#16178)
+d4b62c7f | 👷 Remove legacy label check (#16180)
+591a4f81 | 🔐 Use PR Submit for automated updates (#16172)
+b43dc5e1 | 🔐 Use PR Submit for translations (#16168)
+5cd0678f | 🔐 Use PR Submit for pull requests (#16167)
+da2f0943 | 👷 Use GitHub CLI for Git authentication (#16166)
+f551e5b2 | 👷 Use PR Push commit identity (#16164)
+c39c4566 | 👷 Disable saving Zensical's `.cache` in `build-docs.yml` (#16156)
+7d123d95 | ✅ Test PR regressions against base code (#16090)
+3d3c6913 | 👷 Add OpenAPI dependency benchmarks (#16075)
+2f34b907 | 👷 Add new memory benchmark (#16064)
+513c3963 | 👷 Add CI memory benchmark (#16046)
+b75bd318 | 👷 Use `FASTAPI_LATEST_CHANGES` token in `bump-pre-commit-hooks` workflow (#15984)
+8bd15277 | 👷 Add GH workflow to bump pre-commit hook versions (#15873)
+787e11b4 | 👷 Fix notify translations checkout target (#15933)
+f500ef13 | 👷 Fix latest-changes checkout target (#15932)
+
+===== q40: What bug fixes were made recently?
+-- draft reference: Recent bug fixes concentrate on request parameter handling: AliasChoices for query, header, cookie, path, body and form parameters, default values and Pydantic field metadata, header validation error names, and browser form behavior (omitted booleans, empty values, unselected file inputs, unions and nullable unions of form models). Other fixes cover streaming (non-finite floats in JSONL/SSE, SSE line splitting, status_code and stream item type through include_router), app.frontend() (dotted paths, blocking file checks, background tasks and headers from dependencies), repeated endpoint wrapping in included routers and jsonable_encoder's exclude_defaults.
+-- rows:
+f02ef490 | 🐛 Restore default handling for omitted boolean form fields (#16605)
+f90d0369 | 🐛 Fix OpenAPI schemas for standalone nullable form unions (#16598)
+91a335ce | 🐛 Apply each parameter model's `extra` configuration to sibling fields (#16594)
+c059fbf0 | 🐛 Preserve form media types in OpenAPI (#16579)
+b47e166d | 🐛 Preserve uploaded file positions when converting to `bytes` (#16566)
+1282e9a9 | 🐛 Fix validation error locations for form and file `AliasChoices` (#16564)
+bd4d5705 | 🐛 Respect model alias settings for query, header, and cookie parameters (#16562)
+89317c70 | 🐛 Fix `AliasChoices` for path parameters (#16560)
+2d1851f3 | 🐛 Fix `AliasChoices` for named JSON body parameters (#16559)
+dfb3b91b | 🐛 Fix `AliasChoices` for query parameters, headers, and cookies (#16555)
+75f3a149 | 🐛 Fix `AliasChoices` extraction for form models (#16557)
+f5a439d5 | 🐛 Preserve Pydantic field metadata in inferred request parameters (#16553)
+0a8c3fae | 🐛 Preserve Pydantic field metadata when request options are omitted (#16549)
+f8cba103 | 🐛 Preserve Pydantic `Field()` attributes in request parameters (#16547)
+fef92573 | 🐛 Apply browser form handling to unions of Pydantic models (#16540)
+5ef18bfe | 🐛 Fix header model validation errors to report HTTP header names (#16538)
+b3e04195 | 🐛 Distinguish JSON null from omitted body values (#16536)
+0890e2a3 | 🐛 Treat unselected browser file inputs as missing (#16534)
+f214cd34 | 🐛 Treat empty scalar values as missing in form models (#16529)
+32240026 | 🐛 Fix default handling for request parameters and models (#16527)
+19c0b7a5 | 🐛 Treat omitted boolean form fields as False (#16523)
+fab6eeac | 🐛 Fix handling of empty value for `byte` file list parameter (#9383)  Co-authored-by: Yurii Motov <yurii.motov.monte@gma
+d1fd422f | 🐛 Fix non-finite float serialization in JSONL and SSE streams (#16509)
+d0282a38 | 🐛 Fix blocking frontend fallback file checks (#16503)
+5e6a1eec | 🐛 Fix included route metadata in `iter_route_contexts()` (#16484)
+4e31a07b | 🐛 Isolate FastAPI telemetry for excluded requests (#16470)
+6eae2f34 | 🐛 Cache OpenTelemetry tracers to preserve warning deduplication (#16468)
+1d4953d2 | 🐛 Allow startup when automatic OpenTelemetry configuration fails (#16418)
+ac88f563 | 🐛 Fix repeated endpoint wrapping in included routers (#16414)
+d353359c | 🐛 Fix Sponsors Git authentication (#16174)
+041f7bc7 | 🐛 Use buttons for Termynal controls (#16132)
+d6235443 | 🐛 Fix support for background tasks and headers from dependencies in `app.frontend()` (#16105)
+e92a0dc3 | 🐛 Fix `status_code` being ignored for SSE and JSONL streaming endpoints (#15937)  Co-authored-by: pre-commit-ci-lite[bot
+0f3e7bd6 | 🐛 Fix line splitting in `format_sse_event` to comply with SSE spec (#15515)  Co-authored-by: pre-commit-ci-lite[bot] <11
+d6537f77 | 🐛 Fix `response_model_*` params ignored for non-generator endpoints with `Iterable[..]` return type (#15093)  Co-authore
+65e42bd5 | 🐛 Fix handling sequences with nested Annotated types (#14874)  Co-authored-by: Sebastián Ramírez <tiangolo@gmail.com>
+0a4cd1c7 | 🐛 Preserve pytest exit code in regression check (#16091)
+d3cd6054 | 🐛 Accept any base test failure as regression (#16092)
+aadfcce7 | 🐛 Fix `exclude_defaults` not propagated to dict keys and values in `jsonable_encoder` (#16043)  Co-authored-by: Sebastiá
+ad03e117 | 🐛 Fix stream item type lost when using `include_router()` (#15077)  Co-authored-by: Alexander Rauhut <alexander.rauhut@a
+7fe315c2 | 🐛 Refactor router route building to make it thread-safe, mainly relevant for tests running in parallel threads (uncommon
+eb75fd07 | 🐛 Fix frontend fallback support for doted paths like `/users/john.doe` (#16011)
+
+===== q41: What are the most significant new features or improvements added recently?
+-- draft reference: The main new features are more flexible parameter and form models (combining several models, optional models, unions of form models) and Pydantic validation options on request parameters, native OpenTelemetry support, WebSocket support in security dependencies, and app.frontend() improvements (dependencies such as cookie authentication, check_dir="auto" for local development). Performance work reduced memory usage by avoiding repeated dependency flattening, backed by new memory and OpenAPI benchmarks.
+-- rows:
+e42ac0a1 | ✨ Add support for combining unions of form models (#16596)
+86274cc0 | ✨ Add support for optional unions of form models (#16586)
+2f6d43c6 | ✨ Add support for optional query, header, and cookie parameter models (#16584)
+410270fa | ✨ Add support for optional form models (#16582)
+48e43e5c | ✨ Add support for combining form models (#16577)
+578af61e | ✨ Add support for combining query, header, and cookie parameter models (#16573)
+597b5a7c | ✨ Add Pydantic validation options to request parameters (#16542)
+1884325c | ✨ Add WebSocket support to security dependencies (#10147)  Co-authored-by: pre-commit-ci-lite[bot] <117423508+pre-commit
+4b3949cd | ✨ Add native OpenTelemetry support (#16403)
+5429fed8 | ✨ Add `app.frontend(check_dir="auto")`, to make local development more convenient with `fastapi dev` (#16102)
+7bcb78d1 | ⚡️ Avoid flattening dependencies for OpenAPI (#16076)
+cc96fd3a | ⚡️ Avoid flattening dependencies for request parameters, mainly for OpenAPI (#16073)
+8069eadf | ⚡️ Stop retaining flat dependency trees (#16065)  Co-authored-by: Marcelo Trylesinski <marcelotryle@gmail.com>
+23e4a104 | ⚡️ Avoid flattening dependencies for body fields (#16071)
+7134121a | ⚡️ Skip unused dependency repeat bookkeeping (#16069)
+d012979f | ⚡️ Avoid repeated dependency flattening in OpenAPI (#16067)
+02708295 | ⚡️ Reduce memory usage in dependencies (#16049)
+319be508 | ✨ Support dependencies in `app.frontend()`, e.g. for automatic cookie authentication for the frontend (#15908)

@@ -1,0 +1,12 @@
+.venv/
+venv/
+.env
+__pycache__/
+*.pyc
+data/
+results/
+.git/
+.claude/
+alunos_sigaa.csv
+credenciais*.csv
+escrita/

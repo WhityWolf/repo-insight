@@ -1,0 +1,45 @@
+
+🧹 Clearing previous graph store (full re-ingest)...
+
+🧹 Clearing previous relational tables (full re-ingest)...
+🔄 Updating existing repo: fastapi
+   ✅ Pulled latest changes
+
+⛏️  Mining commits (PyDriller) for tiangolo/fastapi...
+   ✅ 500 commits
+
+🔗 Resolving git email -> GitHub login map...
+   ✅ 14 emails resolved
+
+🔀 Fetching pull requests (GraphQL)...
+   ✅ 500 pull requests
+
+🐛 Fetching issues (GraphQL)...
+   ✅ 54 issues
+
+👥 Building contributor profiles...
+   ✅ 224 contributors
+
+📦 Fetching repository metadata...
+   ✅ fastapi
+
+🏷️  Reading local tags...
+   ✅ 347 tags
+
+🐞 Deriving bug-fix/bug-introducing links (simplified R-SZZ)...
+   ✅ 0 links
+
+🕸️  Building graph (fastapi)...
+
+🗄️  Building relational tables (fastapi)...
+
+📊 Documents by type: {'commit': 500, 'pull_request': 500, 'issue': 54, 'contributor': 224}
+💾 Saved 1278 parent docs to './data/parent_docs.json'
+✂️  Split 1278 documents → 10415 chunks
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/391 [00:00<?, ?it/s]Loading weights: 100%|██████████| 391/391 [00:00<00:00, 43158.32it/s]
+
+🔢 Embedding 10415 chunks and storing in pgvector (collection 'repo_insight')...
+   ✅ Vector store saved to Postgres (postgresql://<conexão omitida>)
+
+🎉 Ingestion complete — 10415 chunks indexed in pgvector, graph stored in Neo4j Aura, relational tables stored in Postgres (postgresql://<conexão omitida>)

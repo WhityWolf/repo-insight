@@ -1,0 +1,101 @@
+{
+  "judge_model": "claude-sonnet-4-5",
+  "judge_temperature_controlled": true,
+  "pipelines": {
+    "vector": {
+      "faithfulness": {
+        "mean": 0.8304445006747638,
+        "n_scored": 4
+      },
+      "answer_relevancy": {
+        "mean": 0.6990463274979227,
+        "n_scored": 4
+      },
+      "llm_context_precision_with_reference": {
+        "mean": 0.0,
+        "n_scored": 4
+      },
+      "context_recall": {
+        "mean": 0.0,
+        "n_scored": 4
+      },
+      "n": 4
+    },
+    "graph": {
+      "faithfulness": {
+        "mean": 0.7824175824175825,
+        "n_scored": 4
+      },
+      "answer_relevancy": {
+        "mean": 0.8642863254600561,
+        "n_scored": 4
+      },
+      "llm_context_precision_with_reference": {
+        "mean": 0.74999999995,
+        "n_scored": 4
+      },
+      "context_recall": {
+        "mean": 0.5,
+        "n_scored": 4
+      },
+      "n": 4
+    },
+    "sql": {
+      "faithfulness": {
+        "mean": 0.7583333333333334,
+        "n_scored": 4
+      },
+      "answer_relevancy": {
+        "mean": 0.863964942970305,
+        "n_scored": 4
+      },
+      "llm_context_precision_with_reference": {
+        "mean": 0.62499999995,
+        "n_scored": 4
+      },
+      "context_recall": {
+        "mean": 0.40625,
+        "n_scored": 4
+      },
+      "n": 4
+    },
+    "hybrid": {
+      "faithfulness": {
+        "mean": 0.8516342108102277,
+        "n_scored": 4
+      },
+      "answer_relevancy": {
+        "mean": 0.7450541177690609,
+        "n_scored": 4
+      },
+      "llm_context_precision_with_reference": {
+        "mean": 0.1339285714200893,
+        "n_scored": 4
+      },
+      "context_recall": {
+        "mean": 0.5,
+        "n_scored": 4
+      },
+      "n": 4
+    },
+    "adaptive": {
+      "faithfulness": {
+        "mean": 0.9065656565656566,
+        "n_scored": 4
+      },
+      "answer_relevancy": {
+        "mean": 0.6301376234348061,
+        "n_scored": 4
+      },
+      "llm_context_precision_with_reference": {
+        "mean": 0.62499999995,
+        "n_scored": 4
+      },
+      "context_recall": {
+        "mean": 0.5,
+        "n_scored": 4
+      },
+      "n": 4
+    }
+  }
+}

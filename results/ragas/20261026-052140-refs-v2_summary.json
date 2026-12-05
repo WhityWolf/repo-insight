@@ -1,0 +1,101 @@
+{
+  "judge_model": "claude-sonnet-4-5",
+  "judge_temperature_controlled": true,
+  "pipelines": {
+    "vector": {
+      "faithfulness": {
+        "mean": 0.8578155466171163,
+        "n_scored": 41
+      },
+      "answer_relevancy": {
+        "mean": 0.4731959223744863,
+        "n_scored": 41
+      },
+      "llm_context_precision_with_reference": {
+        "mean": 0.05365853658135502,
+        "n_scored": 41
+      },
+      "context_recall": {
+        "mean": 0.10772357723577235,
+        "n_scored": 41
+      },
+      "n": 41
+    },
+    "graph": {
+      "faithfulness": {
+        "mean": 0.7410080161954917,
+        "n_scored": 41
+      },
+      "answer_relevancy": {
+        "mean": 0.8338009700846841,
+        "n_scored": 41
+      },
+      "llm_context_precision_with_reference": {
+        "mean": 0.6044171936306757,
+        "n_scored": 41
+      },
+      "context_recall": {
+        "mean": 0.7157375145180023,
+        "n_scored": 41
+      },
+      "n": 41
+    },
+    "sql": {
+      "faithfulness": {
+        "mean": 0.6525385914434193,
+        "n_scored": 41
+      },
+      "answer_relevancy": {
+        "mean": 0.7747501845987971,
+        "n_scored": 41
+      },
+      "llm_context_precision_with_reference": {
+        "mean": 0.5786875725401713,
+        "n_scored": 41
+      },
+      "context_recall": {
+        "mean": 0.6971544715447155,
+        "n_scored": 41
+      },
+      "n": 41
+    },
+    "hybrid": {
+      "faithfulness": {
+        "mean": 0.8235529659506984,
+        "n_scored": 41
+      },
+      "answer_relevancy": {
+        "mean": 0.8030013504466916,
+        "n_scored": 41
+      },
+      "llm_context_precision_with_reference": {
+        "mean": 0.14225349959304923,
+        "n_scored": 41
+      },
+      "context_recall": {
+        "mean": 0.7642276422764228,
+        "n_scored": 41
+      },
+      "n": 41
+    },
+    "adaptive": {
+      "faithfulness": {
+        "mean": 0.7910542703925549,
+        "n_scored": 41
+      },
+      "answer_relevancy": {
+        "mean": 0.7854137785534372,
+        "n_scored": 41
+      },
+      "llm_context_precision_with_reference": {
+        "mean": 0.6117886178356029,
+        "n_scored": 41
+      },
+      "context_recall": {
+        "mean": 0.6669570267131243,
+        "n_scored": 41
+      },
+      "n": 41
+    }
+  }
+}
